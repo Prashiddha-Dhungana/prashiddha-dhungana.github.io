@@ -31,7 +31,7 @@ const SITE = {
     { date: "December 2026", text: "Went to a [Blockchain Scotland meetup](conferences.html), with talks on the basics of tokens and on proof layers." },
     { date: "November 2026", text: "Attended the [IFoA GIRO Conference](conferences.html) in Edinburgh through the IFoA's More than Just Maths careers showcase." },
     { date: "October 2026", text: "Attended the [IFoA Scottish Conference](conferences.html) at the Royal College of Physicians in Edinburgh, with sessions on bulk annuities, AI in actuarial work and retirement outcomes." },
-    { date: "25 September 2026", text: "Elected [Class Representative](leadership.html) by my MSc cohort of 46 students." },
+    { date: "25 September 2026", text: "Elected [Class Representative](leadership.html) for Actuarial Management." },
     { date: "September 2026", text: "Started the [MSc in Actuarial Management](education.html) at Heriot-Watt University in Edinburgh." },
     { date: "July 2026", text: "Promoted to Officer at [PrabhuMahalaxmi Life Insurance](experience.html), my third promotion in two and a half years." },
     { date: "April 2026", text: "Attended a two-day seminar, [Pricing and Reserving in General Insurance](conferences.html), run by the Actuarial Society of Nepal and Actuaires du Monde." },
@@ -74,7 +74,7 @@ const SITE = {
             "Cut the time by about a quarter in the first year and by about two thirds by the second.",
             "Worked with more than 20 colleagues across Finance, Risk, IT, Marketing, Reinsurance and Underwriting, and with 12 external advisers, and met every regulatory deadline."
           ],
-          photos: [{ file: "photos/ifrs17-bdo.jpg", caption: "With consultants from BDO India at our Kathmandu head office during IFRS 17 work, May 2026." }]
+        
         },
         {
           title: "Valuing assets and testing solvency",
@@ -125,6 +125,7 @@ const SITE = {
             "Worked with the regulator on more than 8 projects, preparing the actuarial documents and answering questions through to approval.",
             "Mentored interns and junior team members."
           ]
+             photos: [{ file: "photos/ifrs17-bdo.jpg", caption: "With consultants from BDO India at our Kathmandu head office during IFRS 17 work, May 2026." }]
         }
       ]
     },
@@ -194,7 +195,7 @@ const SITE = {
       date: "27 November 2026",
       title: "IFoA GIRO Conference",
       place: "Edinburgh",
-      text: "I attended the IFoA's general insurance conference through More than Just Maths, its actuarial careers showcase for students.",
+      text: "I attended the IFoA's general insurance conference, its actuarial careers showcase for students.",
       photos: [
         { file: "photos/ifoa-giro.jpg", caption: "At the registration desk of the IFoA GIRO Conference." },
         { file: "photos/giro-wall.jpg", caption: "In front of the IFoA wall at GIRO." },
