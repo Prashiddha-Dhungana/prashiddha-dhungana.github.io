@@ -1,6 +1,6 @@
 (function () {
   const NEWS_SHOWN = 5;
-  const ONLINE = location.hostname.endsWith("github.io");
+  const PHOTOS_SHOWN = 2;
   const $ = id => document.getElementById(id);
   const make = (tag, cls, ...inside) => {
     const el = document.createElement(tag);
@@ -50,26 +50,34 @@
   $("viewer-close").addEventListener("click", () => $("viewer").close());
   $("viewer").addEventListener("click", e => { if (e.target === $("viewer")) $("viewer").close(); });
 
-  /* The text, link and photos that any conference or piece of work can have. */
+  const photoRow = photos => photos.length && make("div", "photos", ...photos.map(photo => {
+    const img = make("img");
+    img.src = photo.file;
+    img.alt = photo.caption || "";
+    img.loading = "lazy";
+    const button = make("button", "", img);
+    button.type = "button";
+    button.addEventListener("click", () => openPhoto(photo));
+    return button;
+  }));
+
+  /* Everything an entry can have below its title. */
   function details(item) {
-    const parts = [];
-    if (item.text) parts.push(make("p", "text", item.text));
-    if (item.link) parts.push(make("p", "link", makeLink(item.link, item.linkText || "Read more")));
-    const photos = (item.photos || []).filter(p => p.file || !ONLINE);
-    if (photos.length) {
-      parts.push(make("div", "photos", ...photos.map(photo => {
-        if (!photo.file) return make("div", "space", photo.caption);
-        const img = make("img");
-        img.src = photo.file;
-        img.alt = photo.caption || "";
-        img.loading = "lazy";
-        const button = make("button", "", img);
-        button.type = "button";
-        button.addEventListener("click", () => openPhoto(photo));
-        return button;
-      })));
-    }
-    return parts;
+    const photos = item.photos || [];
+    const more = [
+      item.more && make("ul", "points", ...item.more.map(point => make("li", "", point))),
+      photoRow(photos.slice(PHOTOS_SHOWN))
+    ].filter(Boolean);
+    return [
+      item.text && make("p", "text", item.text),
+      photoRow(photos.slice(0, PHOTOS_SHOWN)),
+      ...(item.documents || []).map(d => make("p", "link", makeLink(d.file, d.name))),
+      item.link && make("p", "link", makeLink(item.link, item.linkText || "Read more")),
+      more.length && make("details", "more",
+        make("summary", "", make("span", "closed", "See more"), make("span", "opened", "See less"),
+          make("span", "hidden", " about " + item.title)),
+        ...more)
+    ];
   }
 
   SITE.work.forEach(job => {
@@ -82,14 +90,17 @@
   });
 
   SITE.conferences.forEach((item, i) => { item.id = "conference-" + (i + 1); });
-  newestFirst(SITE.conferences).forEach(item => {
+  const showEntries = (list, where) => list.forEach(item => {
     const entry = make("article", "entry",
       make("h3", "", item.title),
       make("p", "when", [item.place, niceDate(item.date)].filter(Boolean).join(", ")),
       ...details(item));
-    entry.id = item.id;
-    $("conferences-list").append(entry);
+    if (item.id) entry.id = item.id;
+    $(where).append(entry);
   });
+  showEntries(newestFirst(SITE.conferences), "conferences-list");
+  showEntries(SITE.leadership, "leadership-list");
+  showEntries(SITE.education, "education-list");
 
   const news = newestFirst([
     ...SITE.otherNews,
@@ -106,4 +117,11 @@
 
   $("skills-list").append(make("dl", "", ...SITE.skills.map(([name, value]) =>
     make("div", "", make("dt", "", name), make("dd", "", value)))));
+
+  const openAll = open => {
+    document.querySelectorAll("details").forEach(d => { d.open = open; });
+    $("open-all").textContent = open ? "Close all details" : "Open all details";
+  };
+  $("open-all").addEventListener("click", e => openAll(e.target.textContent === "Open all details"));
+  window.addEventListener("beforeprint", () => openAll(true));
 })();
