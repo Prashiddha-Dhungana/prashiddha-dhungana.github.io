@@ -1,11 +1,11 @@
 (function () {
-  const NEWS_LIMIT = 10;
+  const NEWS_SHOWN = 5;
   const ONLINE = location.hostname.endsWith("github.io");
   const $ = id => document.getElementById(id);
-  const make = (tag, cls, text) => {
+  const make = (tag, cls, ...inside) => {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
-    if (text) el.textContent = text;
+    el.append(...inside.filter(Boolean));
     return el;
   };
   const makeLink = (href, text) => {
@@ -15,15 +15,31 @@
   };
   const niceDate = d => {
     const m = /^(\d{4})-(\d{2})/.exec(d || "");
-    if (!m) return d || "Month and year";
+    if (!m) return d || "";
     return new Date(+m[1], +m[2] - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
   };
   const newestFirst = list => list.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
-  document.title = SITE.name;
-  document.querySelector('meta[name="description"]').content = SITE.intro;
+  document.title = SITE.name + ", " + SITE.role;
+  $("brand").textContent = SITE.name;
   $("name").textContent = SITE.name;
+  $("role").textContent = SITE.role;
   $("intro").textContent = SITE.intro;
+  $("contact-line").textContent = SITE.contactLine;
+
+  const links = [
+    [SITE.email && "mailto:" + SITE.email, "Email me", SITE.email],
+    [SITE.linkedin, "LinkedIn", "LinkedIn"],
+    [SITE.github, "GitHub", "GitHub"],
+    [SITE.cv, "Download CV", "Download my CV (PDF)"]
+  ].filter(l => l[0]);
+  links.forEach(([href, short, long]) => {
+    $("buttons").append(makeLink(href, short));
+    $("contact-list").append(make("li", "", makeLink(href, long)));
+  });
+
+  SITE.examsPassed.forEach(e => $("exam-list").append(make("li", "done", e)));
+  SITE.examsNext.forEach(e => $("exam-list").append(make("li", "next", e)));
 
   function openPhoto(photo) {
     $("viewer-img").src = photo.file;
@@ -34,66 +50,60 @@
   $("viewer-close").addEventListener("click", () => $("viewer").close());
   $("viewer").addEventListener("click", e => { if (e.target === $("viewer")) $("viewer").close(); });
 
-  function showEntries(key) {
-    if (SITE[key + "Intro"]) $(key + "-list").append(make("p", "lead", SITE[key + "Intro"]));
-    SITE[key].forEach((item, i) => { item.id = key + "-" + (i + 1); });
-    newestFirst(SITE[key]).forEach(item => {
-      const entry = make("article", "entry");
-      entry.id = item.id;
-      entry.append(make("h3", "", item.title));
-      entry.append(make("p", "when", [item.place, item.when || niceDate(item.date)].filter(Boolean).join(", ")));
-      if (item.text) entry.append(make("p", "text", item.text));
-      if (item.link) {
-        const p = make("p", "link");
-        p.append(makeLink(item.link, "Read more about " + item.title));
-        entry.append(p);
-      }
-      const photos = (item.photos || []).filter(photo => photo.file || !ONLINE);
-      if (photos.length) {
-        const row = make("div", "photos");
-        photos.forEach(photo => {
-          if (!photo.file) { row.append(make("div", "space", photo.caption)); return; }
-          const button = make("button");
-          button.type = "button";
-          const img = make("img");
-          img.src = photo.file;
-          img.alt = photo.caption || "";
-          img.loading = "lazy";
-          button.append(img);
-          button.addEventListener("click", () => openPhoto(photo));
-          row.append(button);
-        });
-        entry.append(row);
-      }
-      $(key + "-list").append(entry);
-    });
+  /* The text, link and photos that any conference or piece of work can have. */
+  function details(item) {
+    const parts = [];
+    if (item.text) parts.push(make("p", "text", item.text));
+    if (item.link) parts.push(make("p", "link", makeLink(item.link, item.linkText || "Read more")));
+    const photos = (item.photos || []).filter(p => p.file || !ONLINE);
+    if (photos.length) {
+      parts.push(make("div", "photos", ...photos.map(photo => {
+        if (!photo.file) return make("div", "space", photo.caption);
+        const img = make("img");
+        img.src = photo.file;
+        img.alt = photo.caption || "";
+        img.loading = "lazy";
+        const button = make("button", "", img);
+        button.type = "button";
+        button.addEventListener("click", () => openPhoto(photo));
+        return button;
+      })));
+    }
+    return parts;
   }
-  showEntries("conferences");
-  showEntries("work");
+
+  SITE.work.forEach(job => {
+    $("work-list").append(make("article", "job",
+      make("h3", "", job.place),
+      make("p", "when", [job.role, job.when].filter(Boolean).join(", ")),
+      job.about && make("p", "about", job.about),
+      ...job.pieces.map(piece => make("div", "piece", make("h4", "", piece.title), ...details(piece)))
+    ));
+  });
+
+  SITE.conferences.forEach((item, i) => { item.id = "conference-" + (i + 1); });
+  newestFirst(SITE.conferences).forEach(item => {
+    const entry = make("article", "entry",
+      make("h3", "", item.title),
+      make("p", "when", [item.place, niceDate(item.date)].filter(Boolean).join(", ")),
+      ...details(item));
+    entry.id = item.id;
+    $("conferences-list").append(entry);
+  });
 
   const news = newestFirst([
     ...SITE.otherNews,
-    ...SITE.conferences.map(c => ({ date: c.date, title: c.title, link: "#" + c.id })),
-    ...SITE.work.map(w => ({ date: w.date, title: w.title, link: "#" + w.id }))
-  ].filter(item => item.date)).slice(0, NEWS_LIMIT);
-  news.forEach(item => {
-    const li = make("li");
-    li.append(make("span", "", niceDate(item.date)));
-    const headline = make("span", "headline");
-    headline.append(item.link ? makeLink(item.link, item.title) : item.title);
-    li.append(headline);
-    $("news-list").append(li);
-  });
+    ...SITE.conferences.map(c => ({ date: c.date, title: c.title, link: "#" + c.id }))
+  ].filter(n => n.date)).map(n => make("li", "",
+    make("span", "", niceDate(n.date)),
+    make("span", "", n.link ? makeLink(n.link, n.title) : n.title)));
+  $("news-list").append(make("ul", "news", ...news.slice(0, NEWS_SHOWN)));
+  if (news.length > NEWS_SHOWN) {
+    $("news-list").append(make("details", "",
+      make("summary", "", "Earlier news"),
+      make("ul", "news", ...news.slice(NEWS_SHOWN))));
+  }
 
-  [
-    [SITE.email, SITE.email.includes("@") ? "mailto:" + SITE.email : "", SITE.email],
-    [SITE.linkedin, SITE.linkedin, "LinkedIn"],
-    [SITE.github, SITE.github, "GitHub"],
-    [SITE.cv, SITE.cv, "Download my CV (PDF)"]
-  ].forEach(([value, href, label]) => {
-    if (!value) return;
-    const li = make("li");
-    li.append(href ? makeLink(href, label) : label);
-    $("contact-list").append(li);
-  });
+  $("skills-list").append(make("dl", "", ...SITE.skills.map(([name, value]) =>
+    make("div", "", make("dt", "", name), make("dd", "", value)))));
 })();
