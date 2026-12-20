@@ -28,7 +28,8 @@ const SITE = {
   github: "https://github.com/Prashiddha-Dhungana",
 
   news: [
-    { date: "November 2026", text: "Attended the [IFoA GIRO Conference](conferences.html)." },
+    { date: "December 2026", text: "Went to a [Blockchain Scotland meetup](conferences.html), with talks on the basics of tokens and on proof layers." },
+    { date: "November 2026", text: "Attended the [IFoA GIRO Conference](conferences.html) in Edinburgh through the IFoA's More than Just Maths careers showcase." },
     { date: "October 2026", text: "Attended the [IFoA Scottish Conference](conferences.html) at the Royal College of Physicians in Edinburgh, with sessions on bulk annuities, AI in actuarial work and retirement outcomes." },
     { date: "25 September 2026", text: "Elected [Class Representative](leadership.html) by my MSc cohort of 46 students." },
     { date: "September 2026", text: "Started the [MSc in Actuarial Management](education.html) at Heriot-Watt University in Edinburgh." },
@@ -72,7 +73,8 @@ const SITE = {
             "Was the main contact between the company and its external actuaries, for assumptions, data, results and questions from the regulator.",
             "Cut the time by about a quarter in the first year and by about two thirds by the second.",
             "Worked with more than 20 colleagues across Finance, Risk, IT, Marketing, Reinsurance and Underwriting, and with 12 external advisers, and met every regulatory deadline."
-          ]
+          ],
+          photos: [{ file: "photos/ifrs17-bdo.jpg", caption: "With consultants from BDO India at our Kathmandu head office during IFRS 17 work, May 2026." }]
         },
         {
           title: "Valuing assets and testing solvency",
@@ -113,7 +115,10 @@ const SITE = {
         {
           title: "Clear reporting for the CEO, the board and the regulator",
           text: "I turned technical results into reports that people who are not actuaries could use.",
-          photos: [{ file: "photos/ceo-mentor.jpg", caption: "With my CEO and mentor at PrabhuMahalaxmi Life Insurance." }],
+          photos: [
+            { file: "photos/ceo-mentor.jpg", caption: "With my CEO and mentor at PrabhuMahalaxmi's BMC 2026/27, August 2026." },
+            { file: "photos/bmc-team.jpg", caption: "A group session at PrabhuMahalaxmi's BMC 2026/27, August 2026." }
+          ],
           more: [
             "Prepared monthly and quarterly reports for the CEO.",
             "Prepared more than 10 board presentations on company performance, product approvals and valuation results.",
@@ -177,16 +182,34 @@ const SITE = {
       ]
     },
     {
-      date: "November 2026",
+      date: "17 December 2026",
+      title: "Blockchain Scotland meetup",
+      text: "An evening meetup on blockchain, outside my usual field. One talk covered the basics of tokens and another asked what a proof layer is and why it is needed.",
+      photos: [
+        { file: "photos/blockchain-tokens.jpg", caption: "The Fundamentals of Tokens, at the Blockchain Scotland meetup." },
+        { file: "photos/blockchain-proof.jpg", caption: "A talk on proof layers at the same meetup." }
+      ]
+    },
+    {
+      date: "27 November 2026",
       title: "IFoA GIRO Conference",
-      text: "Attended the IFoA GIRO Conference in November 2026.",
-      photos: [{ file: "photos/ifoa-giro.jpg", caption: "At the IFoA GIRO Conference, November 2026." }]
+      place: "Edinburgh",
+      text: "I attended the IFoA's general insurance conference through More than Just Maths, its actuarial careers showcase for students.",
+      photos: [
+        { file: "photos/ifoa-giro.jpg", caption: "At the registration desk of the IFoA GIRO Conference." },
+        { file: "photos/giro-wall.jpg", caption: "In front of the IFoA wall at GIRO." },
+        { file: "photos/giro-badge.jpg", caption: "My badge for the More than Just Maths careers showcase." }
+      ]
     },
     {
       date: "24 to 25 April 2026",
       title: "Pricing and Reserving in General Insurance",
       place: "Actuarial Society of Nepal and Actuaires du Monde, Lalitpur",
-      text: "A two-day professional seminar on general insurance, a step beyond my life insurance work."
+      text: "A two-day professional seminar on general insurance, a step beyond my life insurance work.",
+      photos: [
+        { file: "photos/gi-seminar.jpg", caption: "Receiving my certificate at the seminar." },
+        { file: "photos/gi-certificate.jpg", caption: "My certificate of attendance." }
+      ]
     },
     {
       date: "December 2025",
