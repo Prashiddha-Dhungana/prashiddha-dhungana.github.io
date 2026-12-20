@@ -1,26 +1,49 @@
 /* ============================================================
    YOUR CONTENT. This is the only file you need to change.
 
-   Every entry can have:
+   news:      one line for each thing that happened. Put a link
+              inside the sentence like this: [words](address)
+   Every other entry can have:
    text:      the short version, always visible
    more:      extra points, shown when someone clicks "See more"
    photos:    { file: "photos/delhi.jpg", caption: "What it shows" }
+              These also appear in the gallery on the home page.
    documents: { file: "documents/python.pdf", name: "Certificate (PDF)" }
-   link and linkText: a link to another website
-
-   Conferences and otherNews need a date, like "2026-11".
-   Both appear in News by themselves, newest first.
    Leave out anything you do not need.
    ============================================================ */
 const SITE = {
   name: "Prashiddha Dhungana",
   role: "Actuarial analyst in life insurance",
-  intro: "I have nearly three years of experience in Nepal, where I led the annual valuation process, helped cut it to about a third of the time, and launched a product feature that was new to the market. I am now studying for an MSc in Actuarial Management at Heriot-Watt University in Edinburgh, and from September 2027 I would like to bring this to a UK life, reinsurance or capital team.",
+  photo: "",
+  cv: "",
+  degrees: [
+    "MSc Actuarial Management, Heriot-Watt University, Edinburgh (2026 to 2027)",
+    "BSc Mathematical Sciences (Actuarial Science), Tribhuvan University, Nepal (2019 to 2023)",
+    "Student Member of the Institute and Faculty of Actuaries, six exams passed"
+  ],
+  intro: "I have nearly three years of experience in life insurance in Nepal, where I led the annual valuation process, helped cut it to about a third of the time, and launched a product feature that was new to the market. I work in Python, R, SQL, VBA and Excel. From September 2027 I would like to bring this to a UK life, reinsurance or capital team.",
   contactLine: "Hiring, or starting the actuarial exams yourself? I would be glad to hear from you.",
   email: "prashiddha.d26@gmail.com",
   linkedin: "https://www.linkedin.com/in/prashiddha-dhungana-496554232",
   github: "https://github.com/Prashiddha-Dhungana",
-  cv: "",
+
+  news: [
+    { date: "October 2026", text: "Attended the [IFoA Scottish Conference](conferences.html) at the Royal College of Physicians in Edinburgh, with sessions on bulk annuities, AI in actuarial work and retirement outcomes." },
+    { date: "September 2026", text: "Elected [Class Representative](leadership.html) by my MSc cohort of 46 students." },
+    { date: "September 2026", text: "Started the [MSc in Actuarial Management](education.html) at Heriot-Watt University in Edinburgh." },
+    { date: "July 2026", text: "Promoted to Officer at [PrabhuMahalaxmi Life Insurance](experience.html), my third promotion in two and a half years." },
+    { date: "January 2026", text: "Completed an [Advanced Certificate in Python Programming for Actuarial Science](education.html) with the London College of Foreign Trade." },
+    { date: "December 2025", text: "Attended the [IFoA India Conference](conferences.html) in New Delhi: Weaving the Actuarial Tapestry." },
+    { date: "November 2025", text: "Attended [Actuarial Excellence: Risk and Liability Valuation](conferences.html), with BIMTECH and BFIN." },
+    { date: "September 2025", text: "Co-founded [Sathmero](https://sathmero.com), a donation platform that went on to help raise about £75,000 for 157 people in six months." },
+    { date: "July 2025", text: "Promoted to Deputy Officer at PrabhuMahalaxmi, leading the actuarial team." },
+    { date: "January 2025", text: "Promoted to Supervisor at PrabhuMahalaxmi, working on the company's first valuation under risk-based capital rules." },
+    { date: "December 2024", text: "Led a team of 5 in the [Actuarial Society of Nepal case study competition](leadership.html) and presented to a panel of IFoA Fellows." },
+    { date: "December 2024", text: "Completed Module 1 of the [Inclusive Insurance Certification](education.html) with the Insurance Institute of Nepal and UNDP." },
+    { date: "July 2024", text: "Volunteered as a [mentor](leadership.html) with the Actuarial Society of Nepal." },
+    { date: "February 2024", text: "Joined [PrabhuMahalaxmi Life Insurance](experience.html) as a Senior Actuarial Assistant." },
+    { date: "November 2023", text: "Started my first actuarial role, as a research intern at [Citizen Life Insurance](experience.html)." }
+  ],
 
   examsPassed: ["CB1", "CB2", "CB3", "CM1", "CM2", "CS1"],
   examsNext: ["CS2", "CP1", "CP2", "CP3", "SP2", "SP5", "SP7"],
@@ -128,7 +151,7 @@ const SITE = {
 
   conferences: [
     {
-      date: "2026-10",
+      date: "October 2026",
       title: "IFoA Scottish Conference",
       place: "Royal College of Physicians, Edinburgh",
       text: "The point that stayed with me was that data, not pricing, now sets the pace from buy-in to buyout. Afterwards I asked one of the speakers how a young annuity market like Nepal's could avoid the data problems the UK is now solving.",
@@ -142,17 +165,17 @@ const SITE = {
       ]
     },
     {
-      date: "2025-12",
+      date: "December 2025",
       title: "IFoA India Conference: Weaving the Actuarial Tapestry",
       place: "New Delhi"
     },
     {
-      date: "2025-11",
+      date: "November 2025",
       title: "Actuarial Excellence: Risk and Liability Valuation",
       place: "BIMTECH and BFIN"
     },
     {
-      date: "2024-12",
+      date: "December 2024",
       title: "Inclusive Insurance and Customer-Centric Design",
       place: "Insurance Institute of Nepal and UNDP",
       text: "I completed Module 1 of the Inclusive Insurance Certification."
@@ -243,15 +266,5 @@ const SITE = {
     ["Reporting", "Excel, Power BI, Microsoft Access, PowerPoint"],
     ["Languages", "English (fluent), Nepali (native), Hindi (fluent)"],
     ["Interests", "Trekking (Annapurna Base Camp, October 2023), chess and table tennis"]
-  ],
-
-  /* News that is not a conference,
-     for example a certificate, an award or a new course. */
-  otherNews: [
-    { date: "2026-09", title: "Elected Class Representative by my MSc cohort of 46 at Heriot-Watt", link: "#leadership" },
-    { date: "2026-01", title: "Completed an Advanced Certificate in Python Programming for Actuarial Science", link: "#education" },
-    { date: "2025-09", title: "Co-founded Sathmero, a digital donation platform", link: "https://sathmero.com" },
-    { date: "2024-12", title: "Led a team of 5 in the Actuarial Society of Nepal case study competition", link: "#leadership" },
-    { date: "2024-07", title: "Volunteered as a mentor with the Actuarial Society of Nepal", link: "#leadership" }
   ]
 };
