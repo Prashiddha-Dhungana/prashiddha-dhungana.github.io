@@ -100,9 +100,7 @@
   }
 
   function gallery() {
-    const photos = [
-      SITE.work.flatMap(job => job.pieces), SITE.conferences, SITE.leadership, SITE.education
-    ].flat().flatMap(item => item.photos || []);
+    const photos = SITE.photos || [];
     if (!photos.length) return null;
     const strip = make("div", "strip", photos.map(p => make("figure", "", photoButton(p), make("figcaption", "", p.caption))));
     const move = way => strip.scrollBy({ left: way * strip.clientWidth * 0.8, behavior: "smooth" });
