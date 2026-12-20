@@ -26,6 +26,19 @@ const SITE = {
   email: "prashiddha.d26@gmail.com",
   linkedin: "https://www.linkedin.com/in/prashiddha-dhungana-496554232",
   github: "https://github.com/Prashiddha-Dhungana",
+  photos: [
+    { file: "photos/blockchain-tokens.jpg", caption: "The Fundamentals of Tokens at the Blockchain Scotland meetup, 17 December 2026." },
+    { file: "photos/blockchain-proof.jpg", caption: "A talk on proof layers at the Blockchain Scotland meetup, 17 December 2026." },
+    { file: "photos/giro-wall.jpg", caption: "In front of the IFoA wall at GIRO, 29 November 2026." },
+    { file: "photos/ifoa-giro.jpg", caption: "At the registration desk of the IFoA GIRO Conference, 27 November 2026." },
+    { file: "photos/giro-badge.jpg", caption: "My badge for the More than Just Maths careers showcase at GIRO, November 2026." },
+    { file: "photos/heriot-watt.jpg", caption: "At Heriot-Watt University after starting the MSc in Actuarial Management, October 2026." },
+    { file: "photos/ceo-mentor.jpg", caption: "With my CEO and mentor at PrabhuMahalaxmi's BMC 2026/27, August 2026." },
+    { file: "photos/bmc-team.jpg", caption: "A group session at PrabhuMahalaxmi's BMC 2026/27, August 2026." },
+    { file: "photos/ifrs17-bdo.jpg", caption: "With consultants from BDO India at our Kathmandu head office during IFRS 17 work, May 2026." },
+    { file: "photos/gi-certificate.jpg", caption: "My certificate of attendance at the general insurance seminar, May 2026." },
+    { file: "photos/gi-seminar.jpg", caption: "Receiving my certificate at the general insurance seminar, May 2026." }
+  ],
 
   news: [
     { date: "December 2026", text: "Went to a [Blockchain Scotland meetup](conferences.html), with talks on the basics of tokens and on proof layers." },
@@ -115,17 +128,12 @@ const SITE = {
         {
           title: "Clear reporting for the CEO, the board and the regulator",
           text: "I turned technical results into reports that people who are not actuaries could use.",
-          photos: [
-            { file: "photos/ceo-mentor.jpg", caption: "With my CEO and mentor at PrabhuMahalaxmi's BMC 2026/27, August 2026." },
-            { file: "photos/bmc-team.jpg", caption: "A group session at PrabhuMahalaxmi's BMC 2026/27, August 2026." }
-          ],
           more: [
             "Prepared monthly and quarterly reports for the CEO.",
             "Prepared more than 10 board presentations on company performance, product approvals and valuation results.",
             "Worked with the regulator on more than 8 projects, preparing the actuarial documents and answering questions through to approval.",
             "Mentored interns and junior team members."
           ]
-             photos: [{ file: "photos/ifrs17-bdo.jpg", caption: "With consultants from BDO India at our Kathmandu head office during IFRS 17 work, May 2026." }]
         }
       ]
     },
@@ -186,31 +194,18 @@ const SITE = {
       date: "17 December 2026",
       title: "Blockchain Scotland meetup",
       text: "An evening meetup on blockchain, outside my usual field. One talk covered the basics of tokens and another asked what a proof layer is and why it is needed.",
-      photos: [
-        { file: "photos/blockchain-tokens.jpg", caption: "The Fundamentals of Tokens, at the Blockchain Scotland meetup." },
-        { file: "photos/blockchain-proof.jpg", caption: "A talk on proof layers at the same meetup." }
-      ]
     },
     {
       date: "27 November 2026",
       title: "IFoA GIRO Conference",
       place: "Edinburgh",
       text: "I attended the IFoA's general insurance conference, its actuarial careers showcase for students.",
-      photos: [
-        { file: "photos/ifoa-giro.jpg", caption: "At the registration desk of the IFoA GIRO Conference." },
-        { file: "photos/giro-wall.jpg", caption: "In front of the IFoA wall at GIRO." },
-        { file: "photos/giro-badge.jpg", caption: "My badge for the More than Just Maths careers showcase." }
-      ]
     },
     {
       date: "24 to 25 April 2026",
       title: "Pricing and Reserving in General Insurance",
       place: "Actuarial Society of Nepal and Actuaires du Monde, Lalitpur",
       text: "A two-day professional seminar on general insurance, a step beyond my life insurance work.",
-      photos: [
-        { file: "photos/gi-seminar.jpg", caption: "Receiving my certificate at the seminar." },
-        { file: "photos/gi-certificate.jpg", caption: "My certificate of attendance." }
-      ]
     },
     {
       date: "December 2025",
@@ -283,7 +278,6 @@ const SITE = {
       title: "MSc Actuarial Management",
       place: "Heriot-Watt University, Edinburgh, 2026 to 2027",
       text: "Working towards 7 further IFoA exemptions, subject to results.",
-      photos: [{ file: "photos/heriot-watt.jpg", caption: "At Heriot-Watt University after starting the MSc in Actuarial Management." }],
       more: [
         "CS2: risk modelling and survival analysis",
         "CP1, CP2 and CP3: actuarial practice, modelling practice and communications practice",
