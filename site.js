@@ -1,127 +1,173 @@
 (function () {
-  const NEWS_SHOWN = 5;
   const PHOTOS_SHOWN = 2;
-  const $ = id => document.getElementById(id);
+  const page = document.body.dataset.page;
+  const PAGES = [
+    ["home", "index.html", "Home"],
+    ["experience", "experience.html", "Experience"],
+    ["conferences", "conferences.html", "Conferences"],
+    ["leadership", "leadership.html", "Leadership"],
+    ["education", "education.html", "Education and skills"]
+  ];
+
   const make = (tag, cls, ...inside) => {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
-    el.append(...inside.filter(Boolean));
+    el.append(...inside.flat().filter(Boolean));
     return el;
   };
-  const makeLink = (href, text) => {
-    const a = make("a", "", text);
+  const link = (href, text, cls) => {
+    const a = make("a", cls, text);
     a.href = href;
     return a;
   };
-  const niceDate = d => {
-    const m = /^(\d{4})-(\d{2})/.exec(d || "");
-    if (!m) return d || "";
-    return new Date(+m[1], +m[2] - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  const button = (text, label, action) => {
+    const b = make("button", "", text);
+    b.type = "button";
+    if (label) b.setAttribute("aria-label", label);
+    b.addEventListener("click", action);
+    return b;
   };
-  const newestFirst = list => list.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-
-  document.title = SITE.name + ", " + SITE.role;
-  $("brand").textContent = SITE.name;
-  $("name").textContent = SITE.name;
-  $("role").textContent = SITE.role;
-  $("intro").textContent = SITE.intro;
-  $("contact-line").textContent = SITE.contactLine;
-
-  const links = [
-    [SITE.email && "mailto:" + SITE.email, "Email me", SITE.email],
-    [SITE.linkedin, "LinkedIn", "LinkedIn"],
-    [SITE.github, "GitHub", "GitHub"],
-    [SITE.cv, "Download CV", "Download my CV (PDF)"]
-  ].filter(l => l[0]);
-  links.forEach(([href, short, long]) => {
-    $("buttons").append(makeLink(href, short));
-    $("contact-list").append(make("li", "", makeLink(href, long)));
+  /* Turns [words](address) inside a sentence into a link. */
+  const withLinks = text => text.split(/(\[[^\]]+\]\([^)]+\))/).map(part => {
+    const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    return m ? link(m[2], m[1]) : part;
   });
 
-  SITE.examsPassed.forEach(e => $("exam-list").append(make("li", "done", e)));
-  SITE.examsNext.forEach(e => $("exam-list").append(make("li", "next", e)));
-
-  function openPhoto(photo) {
-    $("viewer-img").src = photo.file;
-    $("viewer-img").alt = photo.caption || "";
-    $("viewer-caption").textContent = photo.caption || "";
-    $("viewer").showModal();
-  }
-  $("viewer-close").addEventListener("click", () => $("viewer").close());
-  $("viewer").addEventListener("click", e => { if (e.target === $("viewer")) $("viewer").close(); });
-
-  const photoRow = photos => photos.length && make("div", "photos", ...photos.map(photo => {
+  /* Photos */
+  const viewer = make("dialog", "");
+  const openPhoto = photo => {
+    const img = make("img");
+    img.src = photo.file;
+    img.alt = photo.caption || "";
+    viewer.replaceChildren(img, make("p", "", photo.caption), button("Close", "", () => viewer.close()));
+    viewer.showModal();
+  };
+  viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+  const photoButton = photo => {
     const img = make("img");
     img.src = photo.file;
     img.alt = photo.caption || "";
     img.loading = "lazy";
-    const button = make("button", "", img);
-    button.type = "button";
-    button.addEventListener("click", () => openPhoto(photo));
-    return button;
-  }));
+    return button(img, "", () => openPhoto(photo));
+  };
+  const photoRow = photos => photos.length && make("div", "photos", photos.map(photoButton));
 
   /* Everything an entry can have below its title. */
   function details(item) {
     const photos = item.photos || [];
     const more = [
-      item.more && make("ul", "points", ...item.more.map(point => make("li", "", point))),
+      item.more && make("ul", "points", item.more.map(point => make("li", "", point))),
       photoRow(photos.slice(PHOTOS_SHOWN))
     ].filter(Boolean);
     return [
       item.text && make("p", "text", item.text),
       photoRow(photos.slice(0, PHOTOS_SHOWN)),
-      ...(item.documents || []).map(d => make("p", "link", makeLink(d.file, d.name))),
-      item.link && make("p", "link", makeLink(item.link, item.linkText || "Read more")),
-      more.length && make("details", "more",
+      (item.documents || []).map(d => make("p", "link", link(d.file, d.name))),
+      item.link && make("p", "link", link(item.link, item.linkText || "Read more")),
+      more.length && make("details", "",
         make("summary", "", make("span", "closed", "See more"), make("span", "opened", "See less"),
           make("span", "hidden", " about " + item.title)),
-        ...more)
-    ];
+        more)
+    ].flat();
   }
+  const entry = item => make("article", "entry",
+    make("h2", "", item.title),
+    make("p", "when", [item.place, item.date].filter(Boolean).join(", ")),
+    details(item));
 
-  SITE.work.forEach(job => {
-    $("work-list").append(make("article", "job",
-      make("h3", "", job.place),
-      make("p", "when", [job.role, job.when].filter(Boolean).join(", ")),
-      job.about && make("p", "about", job.about),
-      ...job.pieces.map(piece => make("div", "piece", make("h4", "", piece.title), ...details(piece)))
-    ));
-  });
-
-  SITE.conferences.forEach((item, i) => { item.id = "conference-" + (i + 1); });
-  const showEntries = (list, where) => list.forEach(item => {
-    const entry = make("article", "entry",
-      make("h3", "", item.title),
-      make("p", "when", [item.place, niceDate(item.date)].filter(Boolean).join(", ")),
-      ...details(item));
-    if (item.id) entry.id = item.id;
-    $(where).append(entry);
-  });
-  showEntries(newestFirst(SITE.conferences), "conferences-list");
-  showEntries(SITE.leadership, "leadership-list");
-  showEntries(SITE.education, "education-list");
-
-  const news = newestFirst([
-    ...SITE.otherNews,
-    ...SITE.conferences.map(c => ({ date: c.date, title: c.title, link: "#" + c.id }))
-  ].filter(n => n.date)).map(n => make("li", "",
-    make("span", "", niceDate(n.date)),
-    make("span", "", n.link ? makeLink(n.link, n.title) : n.title)));
-  $("news-list").append(make("ul", "news", ...news.slice(0, NEWS_SHOWN)));
-  if (news.length > NEWS_SHOWN) {
-    $("news-list").append(make("details", "",
-      make("summary", "", "Earlier news"),
-      make("ul", "news", ...news.slice(NEWS_SHOWN))));
-  }
-
-  $("skills-list").append(make("dl", "", ...SITE.skills.map(([name, value]) =>
-    make("div", "", make("dt", "", name), make("dd", "", value)))));
+  const exams = () => make("div", "exams",
+    make("ul", "", SITE.examsPassed.map(e => make("li", "done", e)), SITE.examsNext.map(e => make("li", "next", e))),
+    make("p", "key", make("span", "done"), "Passed ", make("span", "next"), "Through my MSc, subject to results"));
 
   const openAll = open => {
     document.querySelectorAll("details").forEach(d => { d.open = open; });
-    $("open-all").textContent = open ? "Close all details" : "Open all details";
+    const b = document.getElementById("open-all");
+    if (b) b.textContent = open ? "Close all details" : "Open all details";
   };
-  $("open-all").addEventListener("click", e => openAll(e.target.textContent === "Open all details"));
   window.addEventListener("beforeprint", () => openAll(true));
+
+  /* The top of every page except the home page. */
+  function pageTop(title, text) {
+    const b = button("Open all details", "", () => openAll(b.textContent === "Open all details"));
+    b.id = "open-all";
+    return make("div", "page-top", make("div", "", make("h1", "", title), make("p", "", text)), b);
+  }
+
+  function gallery() {
+    const photos = [
+      SITE.work.flatMap(job => job.pieces), SITE.conferences, SITE.leadership, SITE.education
+    ].flat().flatMap(item => item.photos || []);
+    if (!photos.length) return null;
+    const strip = make("div", "strip", photos.map(p => make("figure", "", photoButton(p), make("figcaption", "", p.caption))));
+    const move = way => strip.scrollBy({ left: way * strip.clientWidth * 0.8, behavior: "smooth" });
+    return make("section", "wide", make("div", "gallery-top", make("h2", "", "Photos"),
+      make("div", "arrows", button("‹", "Earlier photos", () => move(-1)), button("›", "More photos", () => move(1)))), strip);
+  }
+
+  const views = {
+    home() {
+      let portrait = make("div", "initials", SITE.name.split(" ").map(n => n[0]).join(""));
+      if (SITE.photo) {
+        portrait = make("img");
+        portrait.src = SITE.photo;
+        portrait.alt = SITE.name;
+      }
+      return [
+        make("section", "hero",
+          make("div", "portrait", portrait, SITE.cv && link(SITE.cv, "View CV", "cv")),
+          make("div", "",
+            make("h1", "", SITE.name),
+            make("p", "role", SITE.role),
+            make("ul", "degrees", SITE.degrees.map(d => make("li", "", d))),
+            make("p", "", "Email: ", link("mailto:" + SITE.email, SITE.email)),
+            make("p", "intro", SITE.intro),
+            make("p", "buttons", link("experience.html", "See my experience"), link(SITE.linkedin, "LinkedIn"), link(SITE.github, "GitHub")))),
+        make("section", "wide", make("h2", "", "IFoA exams"), exams()),
+        make("section", "news", make("h2", "", "News"),
+          make("ul", "", SITE.news.map(n => make("li", "", make("strong", "", n.date), make("p", "", withLinks(n.text)))))),
+        gallery()
+      ];
+    },
+    experience: () => [
+      pageTop("Experience", "What I worked on, what I did myself, and what changed because of it."),
+      make("section", "body", SITE.work.map(job => make("article", "job",
+        make("div", "job-top", make("h2", "", job.place), make("p", "when", job.role), make("p", "when", job.when)),
+        make("div", "",
+          job.about && make("p", "about", job.about),
+          job.pieces.map(piece => make("div", "piece", make("h3", "", piece.title), details(piece)))))))
+    ],
+    conferences: () => [
+      pageTop("Conferences", "Events and training I have attended, and what I took away from them."),
+      make("section", "body", SITE.conferences.map(entry))
+    ],
+    leadership: () => [
+      pageTop("Leadership", "Leading, mentoring and speaking up for others."),
+      make("section", "body", SITE.leadership.map(entry))
+    ],
+    education: () => [
+      pageTop("Education and skills", "Degrees, IFoA exams, certificates and the tools I use."),
+      make("section", "body",
+        make("article", "entry", make("h2", "", "IFoA exams"), exams()),
+        SITE.education.map(entry),
+        make("article", "entry", make("h2", "", "Skills and interests"),
+          make("dl", "", SITE.skills.map(([name, value]) => make("div", "", make("dt", "", name), make("dd", "", value))))))
+    ]
+  };
+
+  const menu = make("nav", "", PAGES.map(([id, href, name]) => {
+    const a = link(href, name);
+    if (id === page) a.setAttribute("aria-current", "page");
+    return a;
+  }), link("#contact", "Contact"));
+  menu.setAttribute("aria-label", "Main");
+
+  const footer = make("footer", "", make("h2", "", SITE.contactLine), make("ul", "",
+    make("li", "", link("mailto:" + SITE.email, SITE.email)),
+    make("li", "", link(SITE.linkedin, "LinkedIn")),
+    make("li", "", link(SITE.github, "GitHub"))));
+  footer.id = "contact";
+
+  document.body.prepend(
+    make("header", "bar", link("index.html", SITE.name, "brand"), menu),
+    make("main", "", views[page]().filter(Boolean)), footer, viewer);
 })();
