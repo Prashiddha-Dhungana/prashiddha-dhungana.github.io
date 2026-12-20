@@ -1,5 +1,4 @@
 (function () {
-  const PHOTOS_SHOWN = 2;
   const page = document.body.dataset.page;
   const PAGES = [
     ["home", "index.html", "Home"],
@@ -56,18 +55,28 @@
     });
     return b;
   };
-  const photoRow = photos => photos.length && make("div", "photos", photos.map(photoButton));
+  /* Puts entries in date order, latest first. Reads dates such as
+     "17 December 2026", "24 to 25 April 2026", "October 2026" or "2019 to 2023". */
+  const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+  const dateValue = text => {
+    const words = String(text || "").toLowerCase().split(/[^a-z0-9]+/);
+    let year = 0, month = 0, day = 0;
+    words.forEach((w, i) => {
+      if (/^\d{4}$/.test(w)) year = +w;
+      const m = MONTHS.indexOf(w);
+      if (m >= 0) { month = m + 1; day = /^\d{1,2}$/.test(words[i - 1]) ? +words[i - 1] : 0; }
+    });
+    return year * 10000 + month * 100 + day;
+  };
+  const latestFirst = list => list.slice().sort((a, b) => dateValue(b.date) - dateValue(a.date));
 
   /* Everything an entry can have below its title. */
   function details(item) {
-    const photos = item.photos || [];
     const more = [
-      item.more && make("ul", "points", item.more.map(point => make("li", "", point))),
-      photoRow(photos.slice(PHOTOS_SHOWN))
+      item.more && make("ul", "points", item.more.map(point => make("li", "", point)))
     ].filter(Boolean);
     return [
       item.text && make("p", "text", item.text),
-      photoRow(photos.slice(0, PHOTOS_SHOWN)),
       (item.documents || []).map(d => make("p", "link", link(d.file, d.name))),
       item.link && make("p", "link", link(item.link, item.linkText || "Read more")),
       more.length && make("details", "",
@@ -100,9 +109,9 @@
   }
 
   function gallery() {
-    const photos = SITE.photos || [];
+    const photos = latestFirst(SITE.photos || []);
     if (!photos.length) return null;
-    const strip = make("div", "strip", photos.map(p => make("figure", "", photoButton(p), make("figcaption", "", p.caption))));
+    const strip = make("div", "strip", photos.map(p => make("figure", "", photoButton(p), make("figcaption", "", p.date && make("span", "date", p.date), p.caption))));
     const move = way => strip.scrollBy({ left: way * strip.clientWidth * 0.8, behavior: "smooth" });
     return make("section", "wide", make("div", "gallery-top", make("h2", "", "Photos"),
       make("div", "arrows", button("‹", "Earlier photos", () => move(-1)), button("›", "More photos", () => move(1)))), strip);
@@ -128,7 +137,7 @@
             make("p", "buttons", link("experience.html", "See my experience"), link(SITE.linkedin, "LinkedIn"), link(SITE.github, "GitHub")))),
         make("section", "wide", make("h2", "", "IFoA exams"), exams()),
         make("section", "news", make("h2", "", "News"),
-          make("ul", "", SITE.news.map(n => make("li", "", make("strong", "", n.date), make("p", "", withLinks(n.text)))))),
+          make("ul", "", latestFirst(SITE.news).map(n => make("li", "", make("strong", "", n.date), make("p", "", withLinks(n.text)))))),
         gallery()
       ];
     },
@@ -142,7 +151,7 @@
     ],
     conferences: () => [
       pageTop("Conferences", "Events and training I have attended, and what I took away from them."),
-      make("section", "body", SITE.conferences.map(entry))
+      make("section", "body", latestFirst(SITE.conferences).map(entry))
     ],
     leadership: () => [
       pageTop("Leadership", "Leading, mentoring and speaking up for others."),
