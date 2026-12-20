@@ -48,7 +48,13 @@
     img.src = photo.file;
     img.alt = photo.caption || "";
     img.loading = "lazy";
-    return button(img, "", () => openPhoto(photo));
+    const b = button(img, "", () => openPhoto(photo));
+    img.addEventListener("error", () => {
+      const holder = b.closest(".strip, .photos");
+      (b.closest("figure") || b).remove();
+      if (holder && !holder.children.length) (holder.closest("section.wide") && holder.classList.contains("strip") ? holder.closest("section.wide") : holder).remove();
+    });
+    return b;
   };
   const photoRow = photos => photos.length && make("div", "photos", photos.map(photoButton));
 
