@@ -28,8 +28,9 @@ const SITE = {
   github: "https://github.com/Prashiddha-Dhungana",
 
   news: [
+    { date: "November 2026", text: "Attended the [IFoA GIRO Conference](conferences.html)." },
     { date: "October 2026", text: "Attended the [IFoA Scottish Conference](conferences.html) at the Royal College of Physicians in Edinburgh, with sessions on bulk annuities, AI in actuarial work and retirement outcomes." },
-    { date: "September 2026", text: "Elected [Class Representative](leadership.html) by my MSc cohort of 46 students." },
+    { date: "25 September 2026", text: "Elected [Class Representative](leadership.html) by my MSc cohort of 46 students." },
     { date: "September 2026", text: "Started the [MSc in Actuarial Management](education.html) at Heriot-Watt University in Edinburgh." },
     { date: "July 2026", text: "Promoted to Officer at [PrabhuMahalaxmi Life Insurance](experience.html), my third promotion in two and a half years." },
     { date: "April 2026", text: "Attended a two-day seminar, [Pricing and Reserving in General Insurance](conferences.html), run by the Actuarial Society of Nepal and Actuaires du Monde." },
@@ -112,6 +113,7 @@ const SITE = {
         {
           title: "Clear reporting for the CEO, the board and the regulator",
           text: "I turned technical results into reports that people who are not actuaries could use.",
+          photos: [{ file: "photos/ceo-mentor.jpg", caption: "With my CEO and mentor at PrabhuMahalaxmi Life Insurance." }],
           more: [
             "Prepared monthly and quarterly reports for the CEO.",
             "Prepared more than 10 board presentations on company performance, product approvals and valuation results.",
@@ -175,6 +177,12 @@ const SITE = {
       ]
     },
     {
+      date: "November 2026",
+      title: "IFoA GIRO Conference",
+      text: "Attended the IFoA GIRO Conference in November 2026.",
+      photos: [{ file: "photos/ifoa-giro.jpg", caption: "At the IFoA GIRO Conference, November 2026." }]
+    },
+    {
       date: "24 to 25 April 2026",
       title: "Pricing and Reserving in General Insurance",
       place: "Actuarial Society of Nepal and Actuaires du Monde, Lalitpur",
@@ -212,7 +220,7 @@ const SITE = {
   leadership: [
     {
       title: "Class Representative, MSc Actuarial Management",
-      place: "Heriot-Watt University, September 2026 to now",
+      place: "Heriot-Watt University, 25 September 2026 to now",
       text: "Elected by my cohort of 46 students to speak for them.",
       more: [
         "Represent my classmates to the programme team and at the Student-Staff Liaison Committee.",
@@ -251,6 +259,7 @@ const SITE = {
       title: "MSc Actuarial Management",
       place: "Heriot-Watt University, Edinburgh, 2026 to 2027",
       text: "Working towards 7 further IFoA exemptions, subject to results.",
+      photos: [{ file: "photos/heriot-watt.jpg", caption: "At Heriot-Watt University after starting the MSc in Actuarial Management." }],
       more: [
         "CS2: risk modelling and survival analysis",
         "CP1, CP2 and CP3: actuarial practice, modelling practice and communications practice",
