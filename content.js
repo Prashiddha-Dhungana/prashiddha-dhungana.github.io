@@ -32,6 +32,8 @@ const SITE = {
     { date: "September 2026", text: "Elected [Class Representative](leadership.html) by my MSc cohort of 46 students." },
     { date: "September 2026", text: "Started the [MSc in Actuarial Management](education.html) at Heriot-Watt University in Edinburgh." },
     { date: "July 2026", text: "Promoted to Officer at [PrabhuMahalaxmi Life Insurance](experience.html), my third promotion in two and a half years." },
+    { date: "April 2026", text: "Attended a two-day seminar, [Pricing and Reserving in General Insurance](conferences.html), run by the Actuarial Society of Nepal and Actuaires du Monde." },
+    { date: "February 2026", text: "Passed CB3 Business Management, my sixth [IFoA exam](education.html)." },
     { date: "January 2026", text: "Completed an [Advanced Certificate in Python Programming for Actuarial Science](education.html) with the London College of Foreign Trade." },
     { date: "December 2025", text: "Attended the [IFoA India Conference](conferences.html) in New Delhi, with workshops on IFRS 17, risk-based capital, pricing and parametric insurance." },
     { date: "November 2025", text: "Completed a two-day programme in Kathmandu, [Actuarial Excellence: Risk and Liability Valuation](conferences.html), run by BIMTECH and BFIN." },
@@ -40,10 +42,14 @@ const SITE = {
     { date: "January 2025", text: "Promoted to Supervisor at PrabhuMahalaxmi, working on the company's first valuation under risk-based capital rules." },
     { date: "December 2024", text: "Led a team of 5 in the [Actuarial Society of Nepal case study competition](leadership.html) and presented to a panel of IFoA Fellows." },
     { date: "December 2024", text: "Completed Module 1 of the [Inclusive Insurance Certification](education.html) with the Insurance Institute of Nepal and UNDP." },
+    { date: "September 2024", text: "Passed CM2 Economic Modelling, while working full time." },
     { date: "July 2024", text: "Volunteered as a [mentor](leadership.html) with the Actuarial Society of Nepal." },
     { date: "February 2024", text: "Joined [PrabhuMahalaxmi Life Insurance](experience.html) as a Senior Actuarial Assistant." },
     { date: "November 2023", text: "Completed courses in [life insurance valuation in R and data science with Python](education.html)." },
-    { date: "November 2023", text: "Started my first actuarial role, as a research intern at [Citizen Life Insurance](experience.html)." }
+    { date: "November 2023", text: "Started my first actuarial role, as a research intern at [Citizen Life Insurance](experience.html)." },
+    { date: "April 2023", text: "Passed CM1 Actuarial Mathematics and CB2 Business Economics in the same sitting." },
+    { date: "April 2022", text: "Passed CB1 Business Finance." },
+    { date: "September 2021", text: "Passed my first IFoA exam, CS1 Actuarial Statistics, during my BSc." }
   ],
 
   examsPassed: ["CB1", "CB2", "CB3", "CM1", "CM2", "CS1"],
@@ -169,6 +175,12 @@ const SITE = {
       ]
     },
     {
+      date: "24 to 25 April 2026",
+      title: "Pricing and Reserving in General Insurance",
+      place: "Actuarial Society of Nepal and Actuaires du Monde, Lalitpur",
+      text: "A two-day professional seminar on general insurance, a step beyond my life insurance work."
+    },
+    {
       date: "December 2025",
       title: "IFoA India Conference: Weaving the Actuarial Tapestry",
       place: "New Delhi",
@@ -271,8 +283,8 @@ const SITE = {
       place: "Student Member",
       text: "Six exams passed, and Stage 1 Professionalism completed.",
       more: [
-        "Passed CB1, CB2, CS1 and CM1 through self-study during my BSc.",
-        "Passed CM2 and CB3 later, while working full time."
+        "Through self-study during my BSc: CS1 in September 2021, CB1 in April 2022, and CB2 and CM1 in April 2023.",
+        "While working full time: CM2 in September 2024 and CB3 in February 2026."
       ]
     },
     {
