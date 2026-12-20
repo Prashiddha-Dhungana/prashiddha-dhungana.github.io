@@ -33,8 +33,8 @@ const SITE = {
     { date: "September 2026", text: "Started the [MSc in Actuarial Management](education.html) at Heriot-Watt University in Edinburgh." },
     { date: "July 2026", text: "Promoted to Officer at [PrabhuMahalaxmi Life Insurance](experience.html), my third promotion in two and a half years." },
     { date: "January 2026", text: "Completed an [Advanced Certificate in Python Programming for Actuarial Science](education.html) with the London College of Foreign Trade." },
-    { date: "December 2025", text: "Attended the [IFoA India Conference](conferences.html) in New Delhi: Weaving the Actuarial Tapestry." },
-    { date: "November 2025", text: "Attended [Actuarial Excellence: Risk and Liability Valuation](conferences.html), with BIMTECH and BFIN." },
+    { date: "December 2025", text: "Attended the [IFoA India Conference](conferences.html) in New Delhi, with workshops on IFRS 17, risk-based capital, pricing and parametric insurance." },
+    { date: "November 2025", text: "Completed a two-day programme in Kathmandu, [Actuarial Excellence: Risk and Liability Valuation](conferences.html), run by BIMTECH and BFIN." },
     { date: "September 2025", text: "Co-founded [Sathmero](https://sathmero.com), a donation platform that went on to help raise about £75,000 for 157 people in six months." },
     { date: "July 2025", text: "Promoted to Deputy Officer at PrabhuMahalaxmi, leading the actuarial team." },
     { date: "January 2025", text: "Promoted to Supervisor at PrabhuMahalaxmi, working on the company's first valuation under risk-based capital rules." },
@@ -42,6 +42,7 @@ const SITE = {
     { date: "December 2024", text: "Completed Module 1 of the [Inclusive Insurance Certification](education.html) with the Insurance Institute of Nepal and UNDP." },
     { date: "July 2024", text: "Volunteered as a [mentor](leadership.html) with the Actuarial Society of Nepal." },
     { date: "February 2024", text: "Joined [PrabhuMahalaxmi Life Insurance](experience.html) as a Senior Actuarial Assistant." },
+    { date: "November 2023", text: "Completed courses in [life insurance valuation in R and data science with Python](education.html)." },
     { date: "November 2023", text: "Started my first actuarial role, as a research intern at [Citizen Life Insurance](experience.html)." }
   ],
 
@@ -61,6 +62,7 @@ const SITE = {
           more: [
             "Led two full statutory valuation cycles from the company side while Nepal moved to risk-based capital rules.",
             "Prepared and checked the policy data, worked with the external actuaries on the liability valuation, and brought the results together for the regulator and for capital planning.",
+            "Was the main contact between the company and its external actuaries, for assumptions, data, results and questions from the regulator.",
             "Cut the time by about a quarter in the first year and by about two thirds by the second.",
             "Worked with more than 20 colleagues across Finance, Risk, IT, Marketing, Reinsurance and Underwriting, and with 12 external advisers, and met every regulatory deadline."
           ]
@@ -80,7 +82,8 @@ const SITE = {
           more: [
             "Explained the pricing, the risks and the value to customers, and won support from senior management and approval from the regulator.",
             "Designed and led the development of three further products for low-income and underserved customers: a risk cover plan, a structured benefits plan and a credit term product.",
-            "The credit term product was designed for people borrowing from cooperatives and microfinance institutions."
+            "The credit term product was designed for people borrowing from cooperatives and microfinance institutions.",
+            "Analysed policyholder behaviour, lapse rates and mortality to guide changes to products."
           ]
         },
         {
@@ -142,6 +145,7 @@ const SITE = {
           more: [
             "The models covered commutation functions, internal rates of return and surrender values. The surrender value model supported 2 product lines.",
             "Prepared more than 10 data reports to audit standard.",
+            "Studied industry data on policyholder behaviour and lapse rates.",
             "Researched 32 insurers with colleagues, 14 in Nepal, 10 in India and 8 global. The findings shaped a new product launch."
           ]
         }
@@ -167,18 +171,29 @@ const SITE = {
     {
       date: "December 2025",
       title: "IFoA India Conference: Weaving the Actuarial Tapestry",
-      place: "New Delhi"
+      place: "New Delhi",
+      text: "Workshops on IFRS 17, risk-based capital, product pricing, valuation, parametric insurance and emerging risks.",
+      more: [
+        "It gave me a clearer view of how the actuary's role is growing beyond traditional modelling.",
+        "I met other actuaries there and built new connections."
+      ]
     },
     {
-      date: "November 2025",
+      date: "14 to 15 November 2025",
       title: "Actuarial Excellence: Risk and Liability Valuation",
-      place: "BIMTECH and BFIN"
+      place: "BIMTECH and BFIN, Kathmandu",
+      text: "A two-day programme on risk assessment, liability valuation and actuarial practice in insurance."
     },
     {
-      date: "December 2024",
+      date: "18 to 20 December 2024",
       title: "Inclusive Insurance and Customer-Centric Design",
       place: "Insurance Institute of Nepal and UNDP",
-      text: "I completed Module 1 of the Inclusive Insurance Certification."
+      text: "A three-day course on designing insurance around the people who use it, and Module 1 of the Inclusive Insurance Certification.",
+      more: [
+        "Designing products that more people can reach and afford.",
+        "Product innovation, risk assessment and a better experience for customers.",
+        "Learning from people in the industry about what works in inclusive insurance."
+      ]
     }
   ],
 
@@ -244,27 +259,58 @@ const SITE = {
     {
       title: "BSc Mathematical Sciences (Actuarial Science)",
       place: "Tribhuvan University, Kathmandu, 2019 to 2023",
-      text: "Probability, statistics, financial mathematics and life contingencies.",
+      text: "Probability, statistics, financial mathematics and life contingencies."
+    },
+    {
+      title: "Research project: what keeps insurance agents satisfied",
+      place: "Tribhuvan University, part of my BSc",
+      text: "Surveyed more than 300 insurance agents across Nepal and used statistical analysis to find what drives their satisfaction."
+    },
+    {
+      title: "Institute and Faculty of Actuaries",
+      place: "Student Member",
+      text: "Six exams passed, and Stage 1 Professionalism completed.",
       more: [
-        "Passed four IFoA exams through self-study during the degree: CB1, CB2, CS1 and CM1.",
+        "Passed CB1, CB2, CS1 and CM1 through self-study during my BSc.",
         "Passed CM2 and CB3 later, while working full time."
       ]
     },
     {
       title: "Advanced Certificate in Python Programming for Actuarial Science",
-      place: "London College of Foreign Trade, January 2026"
+      place: "London College of Foreign Trade, January 2026",
+      text: "Python for actuarial modelling, machine learning, time series, and financial and risk analytics.",
+      more: [
+        "Python fundamentals, object-oriented programming and advanced techniques.",
+        "Data analysis, statistical analysis, machine learning and time series analysis.",
+        "Financial modelling, actuarial applications and risk management.",
+        "Databases, web scraping and text mining."
+      ]
     },
     {
       title: "Inclusive Insurance Certification, Module 1",
       place: "Insurance Institute of Nepal and UNDP, December 2024"
+    },
+    {
+      title: "Online courses in R, Python and data",
+      place: "DataCamp and Simplilearn, 2023",
+      text: "Short courses I took to build my programming and data skills.",
+      more: [
+        "Life Insurance Products Valuation in R, DataCamp, November 2023",
+        "Data Science with Python, Simplilearn, November 2023",
+        "Data Manipulation with dplyr, DataCamp, November 2023",
+        "Introduction to R, DataCamp, November 2023",
+        "AI Ethics, DataCamp, October 2023",
+        "Introduction to ChatGPT, DataCamp, July 2023",
+        "Introduction to the Tidyverse, DataCamp, June 2023"
+      ]
     }
   ],
 
   skills: [
     ["Actuarial", "Statutory valuation, risk-based capital and solvency, product pricing and design, stress testing, reinsurance"],
-    ["Programming", "Python, R, SQL, VBA, C, C++"],
-    ["Reporting", "Excel, Power BI, Microsoft Access, PowerPoint"],
+    ["Programming", "Python, R, SQL, VBA, C, C++, MATLAB"],
+    ["Data and reporting", "Excel, Power BI, SPSS, SmartPLS, Microsoft Access, Microsoft Azure, PowerPoint"],
     ["Languages", "English (fluent), Nepali (native), Hindi (fluent)"],
-    ["Interests", "Trekking (Annapurna Base Camp, October 2023), chess and table tennis"]
+    ["Interests", "Trekking (Annapurna Base Camp, October 2023), chess, table tennis and reading"]
   ]
 };
