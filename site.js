@@ -158,11 +158,15 @@
       make("section", "body", SITE.leadership.map(entry))
     ],
     education: () => [
-      pageTop("Education and skills", "Degrees, IFoA exams, certificates and the tools I use."),
+      pageTop("Education and skills", "Degrees, professional qualifications, courses and the tools I use."),
       make("section", "body",
+        make("h2", "section-heading", "Academic"),
+        SITE.education.filter(item => item.category === "academic").map(entry),
+        make("h2", "section-heading", "Non-academic"),
         make("article", "entry", make("h2", "", "IFoA exams"), exams()),
-        SITE.education.map(entry),
-        make("article", "entry", make("h2", "", "Skills and interests"),
+        SITE.education.filter(item => item.category === "non-academic").map(entry),
+        make("h2", "section-heading", "Skills and interests"),
+        make("article", "entry",
           make("dl", "", SITE.skills.map(([name, value]) => make("div", "", make("dt", "", name), make("dd", "", value))))))
     ]
   };
