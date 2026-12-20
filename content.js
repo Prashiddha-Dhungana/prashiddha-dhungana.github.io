@@ -278,6 +278,7 @@ const SITE = {
   education: [
     {
       title: "MSc Actuarial Management",
+      category: "academic",
       place: "Heriot-Watt University, Edinburgh, 2026 to 2027",
       text: "Working towards 7 further IFoA exemptions, subject to results.",
       more: [
@@ -290,6 +291,7 @@ const SITE = {
     },
     {
       title: "Institute and Faculty of Actuaries",
+      category: "non-academic",
       place: "Student Member",
       text: "Six exams passed, and Stage 1 Professionalism completed.",
       more: [
@@ -299,6 +301,7 @@ const SITE = {
     },
     {
       title: "Advanced Certificate in Python Programming for Actuarial Science",
+      category: "non-academic",
       place: "London College of Foreign Trade, January 2026",
       text: "Python for actuarial modelling, machine learning, time series, and financial and risk analytics.",
       more: [
@@ -310,10 +313,12 @@ const SITE = {
     },
     {
       title: "Inclusive Insurance Certification, Module 1",
+      category: "non-academic",
       place: "Insurance Institute of Nepal and UNDP, December 2024"
     },
     {
       title: "Masters in Economics",
+      category: "academic",
       place: "Tribhuvan University, Kathmandu, started 2023",
       text: "All exams passed, thesis remaining. I studied part time alongside full-time work.",
       more: [
@@ -323,6 +328,7 @@ const SITE = {
     },
     {
       title: "Online courses in R, Python and data",
+      category: "non-academic",
       place: "DataCamp and Simplilearn, 2023",
       text: "Short courses I took to build my programming and data skills.",
       more: [
@@ -337,11 +343,13 @@ const SITE = {
     },
     {
       title: "BSc Mathematical Sciences (Actuarial Science)",
+      category: "academic",
       place: "Tribhuvan University, Kathmandu, 2019 to 2023",
       text: "Probability, statistics, financial mathematics and life contingencies."
     },
     {
       title: "Research project: what keeps insurance agents satisfied",
+      category: "academic",
       place: "Tribhuvan University, part of my BSc",
       text: "Surveyed more than 300 insurance agents across Nepal and used statistical analysis to find what drives their satisfaction."
     }
