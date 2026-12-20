@@ -6,10 +6,13 @@
    Every other entry can have:
    text:      the short version, always visible
    more:      extra points, shown when someone clicks "See more"
-   photos:    { file: "photos/delhi.jpg", caption: "What it shows" }
-              These also appear in the gallery on the home page.
    documents: { file: "documents/python.pdf", name: "Certificate (PDF)" }
    Leave out anything you do not need.
+
+   photos:    shown only on the home page. Add a line to the photos
+              list with file, date and caption.
+   News, conferences and photos are put in date order on the page,
+   latest first, so a new item can go anywhere in its list.
    ============================================================ */
 const SITE = {
   name: "Prashiddha Dhungana",
@@ -27,17 +30,17 @@ const SITE = {
   linkedin: "https://www.linkedin.com/in/prashiddha-dhungana-496554232",
   github: "https://github.com/Prashiddha-Dhungana",
   photos: [
-    { file: "photos/blockchain-tokens.jpg", caption: "The Fundamentals of Tokens at the Blockchain Scotland meetup, 17 December 2026." },
-    { file: "photos/blockchain-proof.jpg", caption: "A talk on proof layers at the Blockchain Scotland meetup, 17 December 2026." },
-    { file: "photos/giro-wall.jpg", caption: "In front of the IFoA wall at GIRO, 29 November 2026." },
-    { file: "photos/ifoa-giro.jpg", caption: "At the registration desk of the IFoA GIRO Conference, 27 November 2026." },
-    { file: "photos/giro-badge.jpg", caption: "My badge for the More than Just Maths careers showcase at GIRO, November 2026." },
-    { file: "photos/heriot-watt.jpg", caption: "At Heriot-Watt University after starting the MSc in Actuarial Management, October 2026." },
-    { file: "photos/ceo-mentor.jpg", caption: "With my CEO and mentor at PrabhuMahalaxmi's BMC 2026/27, August 2026." },
-    { file: "photos/bmc-team.jpg", caption: "A group session at PrabhuMahalaxmi's BMC 2026/27, August 2026." },
-    { file: "photos/ifrs17-bdo.jpg", caption: "With consultants from BDO India at our Kathmandu head office during IFRS 17 work, May 2026." },
-    { file: "photos/gi-certificate.jpg", caption: "My certificate of attendance at the general insurance seminar, May 2026." },
-    { file: "photos/gi-seminar.jpg", caption: "Receiving my certificate at the general insurance seminar, May 2026." }
+    { file: "photos/blockchain-tokens.jpg", date: "17 December 2026", caption: "The Fundamentals of Tokens at the Blockchain Scotland meetup." },
+    { file: "photos/blockchain-proof.jpg", date: "17 December 2026", caption: "A talk on proof layers at the Blockchain Scotland meetup." },
+    { file: "photos/giro-wall.jpg", date: "27 November 2026", caption: "At the registration desk of the IFoA GIRO Conference." },
+    { file: "photos/ifoa-giro.jpg", date: "27 November 2026", caption: "In front of the IFoA wall at GIRO." },
+    { file: "photos/giro-badge.jpg", date: "27 November 2026", caption: "My badge for the More than Just Maths careers showcase at GIRO." },
+    { file: "photos/heriot-watt.jpg", date: "October 2026", caption: "At Heriot-Watt University after starting the MSc in Actuarial Management." },
+    { file: "photos/ceo-mentor.jpg", date: "August 2026", caption: "With my CEO and mentor at PrabhuMahalaxmi's BMC 2026/27." },
+    { file: "photos/bmc-team.jpg", date: "August 2026", caption: "A group session at PrabhuMahalaxmi's BMC 2026/27." },
+    { file: "photos/ifrs17-bdo.jpg", date: "May 2026", caption: "With consultants from BDO India at our Kathmandu head office during IFRS 17 work." },
+    { file: "photos/gi-seminar.jpg", date: "April 2026", caption: "Receiving my certificate at the Pricing and Reserving in General Insurance seminar." },
+    { file: "photos/gi-certificate.jpg", date: "April 2026", caption: "My certificate of attendance from the same seminar." }
   ],
 
   news: [
@@ -86,8 +89,7 @@ const SITE = {
             "Was the main contact between the company and its external actuaries, for assumptions, data, results and questions from the regulator.",
             "Cut the time by about a quarter in the first year and by about two thirds by the second.",
             "Worked with more than 20 colleagues across Finance, Risk, IT, Marketing, Reinsurance and Underwriting, and with 12 external advisers, and met every regulatory deadline."
-          ],
-        
+          ]
         },
         {
           title: "Valuing assets and testing solvency",
@@ -177,6 +179,17 @@ const SITE = {
 
   conferences: [
     {
+      date: "17 December 2026",
+      title: "Blockchain Scotland meetup",
+      text: "An evening meetup on blockchain, outside my usual field. One talk covered the basics of tokens and another asked what a proof layer is and why it is needed."
+    },
+    {
+      date: "27 November 2026",
+      title: "IFoA GIRO Conference",
+      place: "Edinburgh",
+      text: "I attended the IFoA's general insurance conference as part of its actuarial careers showcase for students."
+    },
+    {
       date: "October 2026",
       title: "IFoA Scottish Conference",
       place: "Royal College of Physicians, Edinburgh",
@@ -191,21 +204,10 @@ const SITE = {
       ]
     },
     {
-      date: "17 December 2026",
-      title: "Blockchain Scotland meetup",
-      text: "An evening meetup on blockchain, outside my usual field. One talk covered the basics of tokens and another asked what a proof layer is and why it is needed.",
-    },
-    {
-      date: "27 November 2026",
-      title: "IFoA GIRO Conference",
-      place: "Edinburgh",
-      text: "I attended the IFoA's general insurance conference, its actuarial careers showcase for students.",
-    },
-    {
       date: "24 to 25 April 2026",
       title: "Pricing and Reserving in General Insurance",
       place: "Actuarial Society of Nepal and Actuaires du Monde, Lalitpur",
-      text: "A two-day professional seminar on general insurance, a step beyond my life insurance work.",
+      text: "A two-day professional seminar on general insurance, a step beyond my life insurance work."
     },
     {
       date: "December 2025",
@@ -287,25 +289,6 @@ const SITE = {
       ]
     },
     {
-      title: "Masters in Economics",
-      place: "Tribhuvan University, Kathmandu, started 2023",
-      text: "All exams passed, thesis remaining. I studied part time alongside full-time work.",
-      more: [
-        "Macroeconomics, microeconomics, econometrics and development economics.",
-        "It helped me understand how inflation, interest rates and income shape the demand for insurance."
-      ]
-    },
-    {
-      title: "BSc Mathematical Sciences (Actuarial Science)",
-      place: "Tribhuvan University, Kathmandu, 2019 to 2023",
-      text: "Probability, statistics, financial mathematics and life contingencies."
-    },
-    {
-      title: "Research project: what keeps insurance agents satisfied",
-      place: "Tribhuvan University, part of my BSc",
-      text: "Surveyed more than 300 insurance agents across Nepal and used statistical analysis to find what drives their satisfaction."
-    },
-    {
       title: "Institute and Faculty of Actuaries",
       place: "Student Member",
       text: "Six exams passed, and Stage 1 Professionalism completed.",
@@ -330,6 +313,15 @@ const SITE = {
       place: "Insurance Institute of Nepal and UNDP, December 2024"
     },
     {
+      title: "Masters in Economics",
+      place: "Tribhuvan University, Kathmandu, started 2023",
+      text: "All exams passed, thesis remaining. I studied part time alongside full-time work.",
+      more: [
+        "Macroeconomics, microeconomics, econometrics and development economics.",
+        "It helped me understand how inflation, interest rates and income shape the demand for insurance."
+      ]
+    },
+    {
       title: "Online courses in R, Python and data",
       place: "DataCamp and Simplilearn, 2023",
       text: "Short courses I took to build my programming and data skills.",
@@ -342,6 +334,16 @@ const SITE = {
         "Introduction to ChatGPT, DataCamp, July 2023",
         "Introduction to the Tidyverse, DataCamp, June 2023"
       ]
+    },
+    {
+      title: "BSc Mathematical Sciences (Actuarial Science)",
+      place: "Tribhuvan University, Kathmandu, 2019 to 2023",
+      text: "Probability, statistics, financial mathematics and life contingencies."
+    },
+    {
+      title: "Research project: what keeps insurance agents satisfied",
+      place: "Tribhuvan University, part of my BSc",
+      text: "Surveyed more than 300 insurance agents across Nepal and used statistical analysis to find what drives their satisfaction."
     }
   ],
 
