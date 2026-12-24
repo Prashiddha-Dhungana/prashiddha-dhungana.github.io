@@ -129,3 +129,11 @@ dialog button { font-weight: 500; color: #fff; background: var(--accent); border
 @media print { .bar, #open-all, summary { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .strip .date { display: block; margin-bottom: 0.15rem; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.about-me { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem 4rem; padding: 0 var(--side) clamp(2.5rem, 6vw, 4.5rem); }
+.about-me p { max-width: 44rem; margin-top: 1rem; }
+.about-me aside { padding: 1.6rem; border-radius: 8px; background: var(--tint); align-self: start; }
+.about-me h3 + ul { margin-top: 0.7rem; }
+.about-me ul + h3 { margin-top: 1.6rem; }
+.steps li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0.5rem; padding: 0.35rem 0; }
+.steps strong { font-weight: 600; color: var(--accent); }
+@media (max-width: 900px) { .about-me { grid-template-columns: minmax(0, 1fr); } }
