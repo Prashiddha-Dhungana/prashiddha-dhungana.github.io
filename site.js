@@ -3,6 +3,7 @@
   const PAGES = [
     ["home", "index.html", "Home"],
     ["experience", "experience.html", "Experience"],
+    ["projects", "projects.html", "Projects"],
     ["conferences", "conferences.html", "Conferences"],
     ["leadership", "leadership.html", "Leadership"],
     ["education", "education.html", "Education and skills"]
@@ -153,6 +154,10 @@
         make("div", "",
           job.about && make("p", "about", job.about),
           job.pieces.map(piece => make("div", "piece", make("h3", "", piece.title), details(piece)))))))
+    ],
+    projects: () => [
+      pageTop("Projects", "Models and tools I built at PrabhuMahalaxmi Life Insurance. The workbooks belong to the company, so I describe how each one works and leave out all figures, assumptions and policy data."),
+      make("section", "body", (SITE.projects || []).map(entry))
     ],
     conferences: () => [
       pageTop("Conferences", "Events and training I have attended, and what I took away from them."),
