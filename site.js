@@ -74,8 +74,9 @@
   /* Everything an entry can have below its title. */
   function details(item) {
     const more = [
-      item.more && make("ul", "points", item.more.map(point => make("li", "", point)))
-    ].filter(Boolean);
+      item.more && make("ul", "points", item.more.map(point => make("li", "", point))),
+      (item.sections || []).map(sec => [make("h3", "more-head", sec.title), make("ul", "points", sec.points.map(point => make("li", "", point)))])
+    ].flat(2).filter(Boolean);
     return [
       item.text && make("p", "text", item.text),
       (item.documents || []).map(d => make("p", "link", link(d.file, d.name))),
@@ -156,7 +157,7 @@
           job.pieces.map(piece => make("div", "piece", make("h3", "", piece.title), details(piece)))))))
     ],
     projects: () => [
-      pageTop("Projects", "Models and tools I built at PrabhuMahalaxmi Life Insurance. The workbooks belong to the company, so I describe how each one works and leave out all figures, assumptions and policy data."),
+      pageTop("Projects", "A selection of the models and tools I built at PrabhuMahalaxmi Life Insurance, with how I built them, what went wrong and how I fixed it. The workbooks belong to the company, so I leave out all figures, assumptions and policy data."),
       make("section", "body", (SITE.projects || []).map(entry))
     ],
     conferences: () => [
@@ -169,15 +170,17 @@
     ],
     education: () => [
       pageTop("Education and skills", "Degrees, professional qualifications, courses and the tools I use."),
-      make("section", "body",
-        make("h2", "section-heading", "Academic"),
-        SITE.education.filter(item => item.category === "academic").map(entry),
-        make("h2", "section-heading", "Non-academic"),
-        make("article", "entry", make("h2", "", "IFoA exams"), exams()),
-        SITE.education.filter(item => item.category === "non-academic").map(entry),
-        make("h2", "section-heading", "Skills and interests"),
-        make("article", "entry",
-          make("dl", "", SITE.skills.map(([name, value]) => make("div", "", make("dt", "", name), make("dd", "", value))))))
+      (() => {
+        const academic = SITE.education.filter(item => item.category === "academic").map(entry);
+        const skills = make("aside", "skills-card", make("h2", "", "Skills and interests"),
+          make("dl", "", SITE.skills.map(([name, value]) => make("div", "", make("dt", "", name), make("dd", "", value)))));
+        return make("section", "body edu",
+          make("h2", "section-heading", "Academic"),
+          academic.slice(0, 1), skills, academic.slice(1),
+          make("h2", "section-heading", "Non-academic"),
+          make("article", "entry", make("h2", "", "IFoA exams"), exams()),
+          SITE.education.filter(item => item.category === "non-academic").map(entry));
+      })()
     ]
   };
 
