@@ -24,7 +24,23 @@ const SITE = {
     "BSc Mathematical Sciences (Actuarial Science), Tribhuvan University, Nepal (2019 to 2023)",
     "Student Member of the Institute and Faculty of Actuaries, six exams passed"
   ],
-  intro: "I have nearly three years of experience in life insurance in Nepal, where I led the annual valuation process, helped cut it to about a third of the time, and launched a product feature that was new to the market. I work in Python, R, SQL, VBA and Excel. From September 2027 I would like to bring this to a UK life, reinsurance or capital team.",
+  intro: "I am an actuarial analyst with nearly three years in life insurance in Nepal. I led the annual valuation process, helped launch a product feature that was new to the Nepali market, and have passed six IFoA exams. I am now studying for an MSc in Actuarial Management at Heriot-Watt University in Edinburgh, and I would like to bring that experience to a UK life, reinsurance or capital team.",
+  about: [
+    "I started my career at a young, fast-growing life insurer in Nepal. The actuarial team was small, so I worked across areas that are often separate teams in the UK: valuation, capital, pricing and reinsurance. External consulting actuaries owned the core valuation models. I was the link between them and the company, which taught me both the technical side and how results shape decisions.",
+    "The work I am proudest of is making the annual valuation faster. It depended on six departments and a lot of repeated manual work. I redesigned the steps, automated the repetitive ones and agreed clear handovers, so everyone knew who was doing what. It now takes about half the time.",
+    "Outside work, I have always ended up helping people learn or be heard. I tutored maths for eight years, mentored people exploring actuarial careers and co-founded Sathmero, a donation platform where donors could see where their money went. At Heriot-Watt, my classmates elected me as their Class Representative.",
+    "I am in Edinburgh to go deeper: to learn how a mature insurance market works, qualify as an actuary, and contribute to a team that values careful analysis and honest communication."
+  ],
+  bring: [
+    "Hands-on experience of valuation, capital, products and reinsurance, and how they connect.",
+    "Work that is checked and explained before it reaches a manager.",
+    "A habit of raising problems early, with a suggested solution."
+  ],
+  heading: [
+    ["Now", "Complete the MSc and earn the IFoA exemptions."],
+    ["Next", "Join a UK life, reinsurance or capital team from September 2027."],
+    ["Later", "Qualify as an actuary, lead work and support newer analysts."]
+  ],
   contactLine: "Hiring, or starting the actuarial exams yourself? I would be glad to hear from you.",
   email: "prashiddha.d26@gmail.com",
   linkedin: "https://www.linkedin.com/in/prashiddha-dhungana-496554232",
@@ -38,7 +54,7 @@ const SITE = {
     { file: "photos/heriot-watt.jpg", date: "October 2026", caption: "At Heriot-Watt University after starting the MSc in Actuarial Management." },
     { file: "photos/ceo-mentor.jpg", date: "August 2026", caption: "With my CEO and mentor at PrabhuMahalaxmi's BMC 2026/27." },
     { file: "photos/bmc-team.jpg", date: "August 2026", caption: "A group session at PrabhuMahalaxmi's BMC 2026/27." },
-    { file: "photos/ifrs17-bdo.jpg", date: "May 2026", caption: "With consultants from BDO India at our Kathmandu head office during IFRS 17 work." },
+    { file: "photos/ifrs17-bdo.jpg", date: "May 2026", caption: "With visiting consultants at our Kathmandu head office during IFRS 17 work." },
     { file: "photos/gi-seminar.jpg", date: "April 2026", caption: "Receiving my certificate at the Pricing and Reserving in General Insurance seminar." },
     { file: "photos/gi-certificate.jpg", date: "April 2026", caption: "My certificate of attendance from the same seminar." }
   ],
@@ -47,7 +63,7 @@ const SITE = {
     { date: "December 2026", text: "Went to a [Blockchain Scotland meetup](conferences.html), with talks on the basics of tokens and on proof layers." },
     { date: "November 2026", text: "Attended the [IFoA GIRO Conference](conferences.html) in Edinburgh through the IFoA's More than Just Maths careers showcase." },
     { date: "October 2026", text: "Attended the [IFoA Scottish Conference](conferences.html) at the Royal College of Physicians in Edinburgh, with sessions on bulk annuities, AI in actuarial work and retirement outcomes." },
-    { date: "25 September 2026", text: "Elected [Class Representative](leadership.html) for Actuarial Management." },
+    { date: "25 September 2026", text: "Elected [Class Representative](leadership.html) by my MSc Actuarial Management cohort of 46 students." },
     { date: "September 2026", text: "Started the [MSc in Actuarial Management](education.html) at Heriot-Watt University in Edinburgh." },
     { date: "July 2026", text: "Promoted to Officer at [PrabhuMahalaxmi Life Insurance](experience.html), my third promotion in two and a half years." },
     { date: "April 2026", text: "Attended a two-day seminar, [Pricing and Reserving in General Insurance](conferences.html), run by the Actuarial Society of Nepal and Actuaires du Monde." },
@@ -78,16 +94,15 @@ const SITE = {
       place: "PrabhuMahalaxmi Life Insurance, Nepal",
       role: "Actuarial Analyst and Team Lead",
       when: "February 2024 to September 2026",
-      about: "A young, fast-growing life insurer. A small actuarial team covered valuation, capital, pricing and reinsurance, working alongside external consulting actuaries, so I saw how all of these fit together. I was promoted three times in two and a half years.",
+      about: "A young, fast-growing life insurer. The actuarial team was small, so I worked across valuation, capital, pricing and reinsurance, areas that are often separate teams in the UK, alongside external consulting actuaries. I was promoted three times in two and a half years: Senior Actuarial Assistant in February 2024, Supervisor in January 2025, Deputy Officer in July 2025 and Officer in July 2026.",
       pieces: [
         {
           title: "A faster annual valuation",
-          text: "I led the valuation process, redesigned the steps, automated the repetitive ones and agreed clear handovers with each team. Within two years it took about a third of the time.",
+          text: "The annual valuation depended on six departments and a lot of repeated manual work. I led the process, redesigned the steps, automated the repetitive ones and agreed clear handovers, so everyone knew who was doing what. It now takes about half the time.",
           more: [
-            "Led two full statutory valuation cycles from the company side while Nepal moved to risk-based capital rules.",
-            "Prepared and checked the policy data, worked with the external actuaries on the liability valuation, and brought the results together for the regulator and for capital planning.",
-            "Was the main contact between the company and its external actuaries, for assumptions, data, results and questions from the regulator.",
-            "Cut the time by about a quarter in the first year and by about two thirds by the second.",
+            "Led the process for two statutory valuations from the company side while Nepal moved to risk-based capital rules.",
+            "External consulting actuaries owned the core valuation models. I was the link between them and the company, for assumptions, data, results and questions from the regulator.",
+            "Prepared and checked the policy data, and brought the results together for the regulator and for capital planning.",
             "Worked with more than 20 colleagues across Finance, Risk, IT, Marketing, Reinsurance and Underwriting, and with 12 external advisers, and met every regulatory deadline."
           ]
         },
@@ -97,16 +112,15 @@ const SITE = {
           more: [
             "Valued bonds, fixed deposits and loans on a market-consistent basis, by projecting their cash flows and discounting them at the risk-free rates the regulator prescribes.",
             "Ran interest rate, market and credit stresses, then combined the results with the liability valuation to reach the capital requirement.",
-            "Built 3 to 5 scenarios with adverse economic and policyholder assumptions, so management could see the risk to capital before key decisions."
+            "Built 3 to 5 stress scenarios with adverse economic and policyholder assumptions, so management could see the effect on capital before deciding."
           ]
         },
         {
           title: "A group endowment product that can grow with the customer",
-          text: "I designed and launched a group endowment product that lets customers increase their sum assured during the policy term, which had not been offered in Nepal before.",
+          text: "I worked on the design and launch of a group endowment product that lets customers increase their sum assured during the policy term, a feature that had not been offered in Nepal before.",
           more: [
-            "Explained the pricing, the risks and the value to customers, and won support from senior management and approval from the regulator.",
-            "Designed and led the development of three further products for low-income and underserved customers: a risk cover plan, a structured benefits plan and a credit term product.",
-            "The credit term product was designed for people borrowing from cooperatives and microfinance institutions.",
+            "Explained the pricing, the risks and the value to customers, which helped win support from senior management and approval from the regulator.",
+            "Also worked on products for low-income and underserved customers, including a credit term product for people borrowing from cooperatives and microfinance institutions.",
             "Analysed policyholder behaviour, lapse rates and mortality to guide changes to products."
           ]
         },
@@ -133,7 +147,7 @@ const SITE = {
           more: [
             "Prepared monthly and quarterly reports for the CEO.",
             "Prepared more than 10 board presentations on company performance, product approvals and valuation results.",
-            "Worked with the regulator on more than 8 projects, preparing the actuarial documents and answering questions through to approval.",
+            "Supported more than 8 regulatory projects, preparing the actuarial documents and answering questions through to approval.",
             "Mentored interns and junior team members."
           ]
         }
@@ -190,7 +204,7 @@ const SITE = {
       text: "I attended the IFoA's general insurance conference as part of its actuarial careers showcase for students."
     },
     {
-      date: "October 2026",
+      date: "6 October 2026",
       title: "IFoA Scottish Conference",
       place: "Royal College of Physicians, Edinburgh",
       text: "The point that stayed with me was that data, not pricing, now sets the pace from buy-in to buyout. Afterwards I asked one of the speakers how a young annuity market like Nepal's could avoid the data problems the UK is now solving.",
@@ -266,7 +280,10 @@ const SITE = {
     {
       title: "Private mathematics tutor",
       place: "Kathmandu, 2018 to 2026",
-      text: "Taught 10 school students, one to one and in small groups, adapting each explanation to the student."
+      text: "Taught more than 10 school students over eight years, one to one and in small groups.",
+      more: [
+        "Learned to change the explanation, not blame the listener. I use the same approach when I explain results to colleagues who are not actuaries."
+      ]
     },
     {
       title: "Event host and organising committee member",
@@ -358,7 +375,7 @@ const SITE = {
   skills: [
     ["Actuarial", "Statutory valuation, risk-based capital and solvency, product pricing and design, stress testing, reinsurance"],
     ["Programming", "Python, R, SQL, VBA, C, C++, MATLAB"],
-    ["Data and reporting", "Excel, Power BI, SPSS, SmartPLS, Microsoft Access, Microsoft Azure, PowerPoint"],
+    ["Data and reporting", "Excel, Power BI, PowerPoint, Canva, SPSS, SmartPLS, Microsoft Access, Microsoft Azure"],
     ["Languages", "English (fluent), Nepali (native), Hindi (fluent)"],
     ["Interests", "Trekking (Annapurna Base Camp, October 2023), chess, table tennis and reading"]
   ]
