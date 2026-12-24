@@ -26,10 +26,11 @@ const SITE = {
   ],
   intro: "I am an actuarial analyst with nearly three years in life insurance in Nepal. I led the annual valuation process, helped launch a product feature that was new to the Nepali market, and have passed six IFoA exams. I am now studying for an MSc in Actuarial Management at Heriot-Watt University in Edinburgh, and I would like to bring that experience to a UK life, reinsurance or capital team.",
   about: [
-    "I started my career at a young, fast-growing life insurer in Nepal. The actuarial team was small, so I worked across areas that are often separate teams in the UK: valuation, capital, pricing and reinsurance. External consulting actuaries owned the core valuation models. I was the link between them and the company, which taught me both the technical side and how results shape decisions.",
-    "The work I am proudest of is making the annual valuation faster. It depended on six departments and a lot of repeated manual work. I redesigned the steps, automated the repetitive ones and agreed clear handovers, so everyone knew who was doing what. It now takes about half the time.",
-    "Outside work, I have always ended up helping people learn or be heard. I tutored maths for eight years, mentored people exploring actuarial careers and co-founded Sathmero, a donation platform where donors could see where their money went. At Heriot-Watt, my classmates elected me as their Class Representative.",
-    "I am in Edinburgh to go deeper: to learn how a mature insurance market works, qualify as an actuary, and contribute to a team that values careful analysis and honest communication."
+    "Behind every policy I worked on in Nepal was a family trusting that the money would be there when they needed it. That is why this work matters to me. I want to become an actuary who deserves that trust, and to help the people coming up behind me do the same.",
+    "I started my career at a young, fast-growing life insurer. The actuarial team was small, so I worked across valuation, capital, pricing and reinsurance, areas that are often separate teams in the UK. External consulting actuaries owned the core valuation models, and I was the link between them and the company. I learned the technical side, and I learned that results only matter when people understand them and can act on them.",
+    "Not everything came easily. I passed two IFoA exams and my Masters in Economics exams while working full time. The company's first valuation under the new risk-based capital rules meant learning a new framework while delivering it. Over two cycles, redesigning the steps and automating the repetitive ones cut the time to about half. After the second, we sat down to review what had worked and what had not, so the next cycle would start from a better place.",
+    "Helping others learn has always been part of my life. I tutored maths for eight years, mentored students exploring actuarial careers, and worked on insurance for low-income families who had never been offered cover before. When the Gen Z Movement left many families in need in 2025, I co-founded Sathmero so that people could give with confidence and see exactly where their money went. At Heriot-Watt, my classmates elected me as their Class Representative.",
+    "Leaving home to become a student again was a big step, but I wanted to understand the work more deeply. In Edinburgh I am learning how a mature insurance market works, and I am getting more comfortable saying \"I don't know yet\" and then finding out. I am grateful to my family, my colleagues in Nepal, my teachers at Tribhuvan University and the Actuarial Society of Nepal for getting me here."
   ],
   bring: [
     "Hands-on experience of valuation, capital, products and reinsurance, and how they connect.",
@@ -39,9 +40,9 @@ const SITE = {
   heading: [
     ["Now", "Complete the MSc and earn the IFoA exemptions."],
     ["Next", "Join a UK life, reinsurance or capital team from September 2027."],
-    ["Later", "Qualify as an actuary, lead work and support newer analysts."]
+    ["Later", "Qualify as an actuary, lead work and support newer analysts, as others supported me."]
   ],
-  contactLine: "Hiring, or starting the actuarial exams yourself? I would be glad to hear from you.",
+  contactLine: "Hiring, or starting the actuarial exams and want to talk it through? I would be glad to hear from you.",
   email: "prashiddha.d26@gmail.com",
   linkedin: "https://www.linkedin.com/in/prashiddha-dhungana-496554232",
   github: "https://github.com/Prashiddha-Dhungana",
@@ -98,12 +99,16 @@ const SITE = {
       pieces: [
         {
           title: "A faster annual valuation",
-          text: "The annual valuation depended on six departments and a lot of repeated manual work. I led the process, redesigned the steps, automated the repetitive ones and agreed clear handovers, so everyone knew who was doing what. It now takes about half the time.",
+          text: "The annual valuation depended on six departments and a lot of repeated manual work. I led the process, redesigned the steps, automated the repetitive ones and agreed clear handovers, so everyone knew who was doing what. Over two cycles it came down to about half the time.",
           more: [
-            "Led the process for two statutory valuations from the company side while Nepal moved to risk-based capital rules.",
-            "External consulting actuaries owned the core valuation models. I was the link between them and the company, for assumptions, data, results and questions from the regulator.",
-            "Prepared and checked the policy data, and brought the results together for the regulator and for capital planning.",
-            "Worked with more than 20 colleagues across Finance, Risk, IT, Marketing, Reinsurance and Underwriting, and with 12 external advisers, and met every regulatory deadline."
+            "Led the process for two statutory valuations from the company side: the company's first under Nepal's new risk-based capital rules, and the one after it.",
+            "External consulting actuaries owned the core valuation models. I was the link between them and the company, from the contract stage through to the regulator's questions.",
+            "Explained how the company worked to the actuaries: product features, past valuation practice, what data existed and where it fell short.",
+            "Cleaned and validated the policy data, calculated sums at risk, prepared the reinsurance data and checked that vested bonuses were consistent with previous years.",
+            "Helped project expense cash flows over three years to support the expense assumptions, and worked on the lapse and surrender assumptions.",
+            "Prepared and reviewed the regulatory risk reporting templates and the solvency balance sheet with the appointed actuary.",
+            "Coordinated more than 20 colleagues across Sales, Finance, Internal Control, Underwriting, Policy Servicing and IT, and 12 external advisers, and met every regulatory deadline.",
+            "Discussed the results with the CEO and CFO, then led a review of what had worked and what to improve, covering data readiness, efficiency and communication."
           ]
         },
         {
@@ -111,7 +116,8 @@ const SITE = {
           text: "I owned the asset side of the solvency calculation, from valuing the investments to running the stress tests.",
           more: [
             "Valued bonds, fixed deposits and loans on a market-consistent basis, by projecting their cash flows and discounting them at the risk-free rates the regulator prescribes.",
-            "Ran interest rate, market and credit stresses, then combined the results with the liability valuation to reach the capital requirement.",
+            "Ran upward and downward stresses using spread rates over the risk-free rate, assessed concentration risk and calculated credit risk adjustments for reinsurance reserves.",
+            "Combined the results with the liability valuation to reach the capital requirement, and explained year-on-year movements in the solvency position.",
             "Built 3 to 5 stress scenarios with adverse economic and policyholder assumptions, so management could see the effect on capital before deciding."
           ]
         },
@@ -145,7 +151,7 @@ const SITE = {
           title: "Clear reporting for the CEO, the board and the regulator",
           text: "I turned technical results into reports that people who are not actuaries could use.",
           more: [
-            "Prepared monthly and quarterly reports for the CEO.",
+            "Prepared monthly and quarterly reports for the CEO, and summaries of what was driving changes in the solvency position.",
             "Prepared more than 10 board presentations on company performance, product approvals and valuation results.",
             "Supported more than 8 regulatory projects, preparing the actuarial documents and answering questions through to approval.",
             "Mentored interns and junior team members."
@@ -160,7 +166,7 @@ const SITE = {
       pieces: [
         {
           title: "A donation platform people could trust",
-          text: "After the Gen Z Movement in Nepal, I co-founded a platform linking donors with verified beneficiaries. We helped raise about £75,000 in 6 months, supporting 157 people.",
+          text: "After the Gen Z Movement in 2025, many families in Nepal needed help quickly, and people who wanted to give needed to know their money would reach the right hands. I co-founded Sathmero to connect donors with verified beneficiaries. We helped raise about £75,000 in 6 months, supporting 157 people.",
           more: [
             "Raised NPR 12.8 million from 198 donations.",
             "Designed how beneficiaries were verified and how donations were tracked and reported, so every donor could see where their money went.",
