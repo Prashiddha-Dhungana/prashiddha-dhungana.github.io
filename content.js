@@ -199,6 +199,32 @@ const SITE = {
 
   projects: [
     {
+      title: "Data quality audit of the policy portfolio",
+      place: "PrabhuMahalaxmi Life Insurance, April to June 2026, built in Python and SQL",
+      text: "A two-round audit of the policy and claims data that feeds the valuation. I wrote the checks in Python and SQL, sent the exceptions to the departments that own the data, re-ran everything two months later to measure progress, and wrote up the findings for the CEO and senior management as a handover before I left.",
+      sections: [
+        { title: "How it works", points: [
+          "Ran twelve groups of checks in Python and SQL against the policy administration and valuation extract, covering identification data, dates, premiums, sums assured, lapse status and claims.",
+          "Each check tests one business rule. For example: for child products the risk start date should fall within 90 days of commencement; recorded age should match date of birth; the maturity date should equal commencement plus term; total premium should equal basic plus rider premiums less any discount; entry and maturity ages should sit within the approved product limits; lapse dates should follow the 30-day grace period; and a rider should have both a sum assured and a premium, or neither.",
+          "Added claims checks, and a comparison of field changes between the previous and current year's valuation data.",
+          "Used the same cycle for every check: extract, validate, escalate to the owning department, then re-verify and classify each case as resolved, not resolved or newly found.",
+          "Kept a structured error register with one sheet per check, so each department could see exactly which cases were theirs."
+        ] },
+        { title: "Challenges and how I handled them", points: [
+          "Many flagged cases were not errors at all. They followed business rules that nobody had written down: the extract shows current age while the premium uses age at entry, ages are rounded up close to a birthday, and child products carry a built-in rider with no separate premium. I learned each rule from colleagues, separated genuine errors from false positives, and wrote the rule down.",
+          "There was no data dictionary, so much of the work was finding out what each field meant before I could test it.",
+          "Correcting records one at a time did not hold for the largest checks. By the second round some of them had grown, because the system kept creating new exceptions. That showed the cause was in how the system generates certain fields, not in data entry."
+        ] },
+        { title: "What worked and what did not", points: [
+          "Worked: the smaller checks, such as maturity dates and product limits, were fully or largely fixed after one round of escalation.",
+          "Did not work: case-by-case correction for the three largest checks, which kept growing.",
+          "So I recommended that management build a data dictionary and written business rules, commission a system-level review of how those fields are generated, set up standing exception reports owned by each department, and re-run the checks before every valuation.",
+          "I also explained why it matters: these fields feed the reserves, the risk-based capital position and the experience studies, so errors flow straight into the numbers reported to the regulator.",
+          "I wrote it as a handover so the work could continue after I left for Edinburgh."
+        ] }
+      ]
+    },
+    {
       title: "Pricing model for a with-profits endowment",
       place: "PrabhuMahalaxmi Life Insurance, built in Excel",
       text: "A monthly profit-testing model to price a with-profits endowment with an annual bonus and a loyalty addition at maturity. I built it up over three versions.",
