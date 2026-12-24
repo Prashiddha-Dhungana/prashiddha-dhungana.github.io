@@ -201,57 +201,102 @@ const SITE = {
     {
       title: "Pricing model for a with-profits endowment",
       place: "PrabhuMahalaxmi Life Insurance, built in Excel",
-      text: "A monthly profit-testing model I built to price an endowment product with an annual reversionary bonus and a loyalty addition at maturity.",
-      more: [
-        "Projects cash flows month by month for each model point: premiums, death and maturity benefits, surrenders, expenses, commission, service fee and tax.",
-        "Assumptions cover investment yield, inflation, a risk discount rate, the industry mortality table with a rating factor, lapse rates by policy year, surrender values and commission scales.",
-        "Sets the premium to meet a target profit margin and produces premium rate tables.",
-        "Reports the NPV of profit, profit margin, breakeven month and new business strain.",
-        "I built it in three versions: the first for profit testing, the second adding reserves on a valuation basis, and the third testing how cash-flow timing changes the result."
+      text: "A monthly profit-testing model to price a with-profits endowment with an annual bonus and a loyalty addition at maturity. I built it up over three versions.",
+      sections: [
+        { title: "How it works", points: [
+          "Turned annual mortality, from the industry table with a rating factor, and annual lapse rates into monthly rates, then projected the chance of each policy staying in force, dying or lapsing in every month.",
+          "Built the benefits month by month: bonus added and accrued, death benefit, surrender value with a floor and a cap, and the maturity benefit with its loyalty addition.",
+          "Added premiums, commission from a commission table, expenses with inflation, service fee and tax, then discounted the profit at a risk discount rate.",
+          "Ran six model points, set the premium to meet a target profit margin, and produced premium tables.",
+          "Reported the NPV of profit, the profit margin, the breakeven month and the new business strain."
+        ] },
+        { title: "Challenges and how I handled them", points: [
+          "A profit test without reserves shows profit too early and hides the money needed at the start. In the second version I projected reserves on a separate valuation basis, so the result showed the real new business strain and breakeven point.",
+          "Small timing choices moved the answer, such as whether lapses happen at the start or the end of a month. In the third version I split the reserving and pricing projections and wrote each timing assumption down where it is used.",
+          "Kept every assumption on one sheet, so a change flowed through the whole model and was easy to check."
+        ] },
+        { title: "What worked and what I would improve", points: [
+          "Building in versions worked well: each one answered a question the last one could not.",
+          "Next I would run the model points and sensitivities in Python or R, so many scenarios could be compared at once."
+        ] }
       ]
     },
     {
       title: "Renewal premium projection for the coming year",
       place: "PrabhuMahalaxmi Life Insurance, FY 2083/84, built in Excel",
       text: "A policy-by-policy projection of next year's renewal premium income, month by month in the Nepali calendar, to support business planning.",
-      more: [
-        "Turns each in-force regular-premium policy's modal premium into an annual premium and places its renewal in the month it actually falls, using transaction history.",
-        "Weights each renewal by a persistency rate for its duration, from first renewal to fifth and beyond.",
-        "Adds a revival layer for premium expected back from lapsed policies, calibrated to the previous year's actual revivals.",
-        "Reconciles the starting data to the company's own premium totals.",
-        "Lists its open items and caveats, so users know where the figure could be too high or too low.",
-        "Colour-codes inputs, formulas and key assumptions so colleagues can update it."
+      sections: [
+        { title: "How it works", points: [
+          "Started from the in-force policy master and kept the regular-premium policies that were still paying.",
+          "Turned each modal premium into an annual premium and placed the renewal in the Nepali month it actually falls, using each policy's transaction history.",
+          "Grouped policies by duration band from their commencement date, and weighted each renewal by the persistency for its band.",
+          "Added a revival layer for premium expected back from lapsed policies, calibrated to the previous year's actual revivals."
+        ] },
+        { title: "Challenges and how I handled them", points: [
+          "Not every status code was documented. Rather than guess, I counted only in-force policies as paying and listed the other codes as an open question.",
+          "The data cut-off left out the latest new business, so their first renewals were missing. I flagged that this understates the end of the year.",
+          "Maturities and completed premium terms were still in the data. I built the exclusion ready to switch on once maturity dates arrived, and noted that the figure is too high until then.",
+          "For first renewals I used the full first-year persistency rate, a deliberately cautious choice."
+        ] },
+        { title: "What worked and what I would improve", points: [
+          "The starting data tied exactly to the company's own premium totals, so the projection began from agreed numbers.",
+          "Writing the caveats inside the workbook meant users knew where the figure could be too high or too low.",
+          "Next I would spread half-yearly, quarterly and monthly premiums across the months they are paid, instead of placing the whole year in one month."
+        ] }
       ]
     },
     {
       title: "Surrender projection for the coming year",
       place: "PrabhuMahalaxmi Life Insurance, FY 2083/84, built in Excel",
-      text: "A model that projects how much the company will pay in surrenders in each month of the coming year, to support cash-flow planning.",
-      more: [
-        "Finds which in-force policies are eligible to surrender, based on years since commencement and the premiums paid for each payment mode.",
-        "Derives monthly surrender rates from three years of history and applies them to the eligible policies.",
-        "Summarises the expected outgo by Nepali month."
+      text: "A model that projects how many policies will surrender, and how much the company will pay, in each month of the coming year.",
+      sections: [
+        { title: "How it works", points: [
+          "Set the rules for when a policy can surrender: minimum years since commencement, minimum premiums paid for each payment mode, eligible statuses and participating plans only.",
+          "Built three years of surrender history by plan and turned it into an annual rate, surrenders divided by years times eligible policies, then into a monthly rate.",
+          "Rolled the eligible pool forward month by month: newly eligible policies join and surrenders leave.",
+          "Multiplied expected surrenders by the average surrender value for each plan, and summarised the count and amount by plan and month."
+        ] },
+        { title: "Challenges and how I handled them", points: [
+          "The Nepali fiscal year does not line up with calendar months, so I mapped each Nepali month to its exact start and end dates.",
+          "With formulas on every policy the workbook became too slow to use. I precomputed the eligibility columns with a script and kept the calculation sheets as plain formulas, so colleagues could still change a rate and see the effect."
+        ] },
+        { title: "What worked and what I would improve", points: [
+          "Separating settings, data and calculations made the model easy to rerun with new data.",
+          "Next I would split the rates by policy duration as well as by plan, since surrenders are not spread evenly over a policy's life."
+        ] }
       ]
     },
     {
       title: "Maturity projection",
       place: "PrabhuMahalaxmi Life Insurance, built in Excel",
       text: "A projection of the maturity benefits falling due in each month of the fiscal year, so the company could see when large payouts were coming.",
-      more: [
-        "Works from policy-level data, split by policy status and payment mode.",
-        "Checks lapsed and surrendered policies, so only benefits that are actually due are counted.",
-        "Summarises the benefits due by Nepali month in pivot tables."
+      sections: [
+        { title: "How it works", points: [
+          "Pulled policy-level data with status, payment mode and maturity benefit.",
+          "Summarised the benefits due by Nepali month with pivot tables."
+        ] },
+        { title: "Challenges and how I handled them", points: [
+          "Some groups looked wrong, such as lapsed policies with only a few instalments paid. I drilled into them before finalising and updated the instalment data where needed, so only benefits actually due were counted."
+        ] }
       ]
     },
     {
       title: "Persistency experience study",
       place: "PrabhuMahalaxmi Life Insurance, built in Excel",
-      text: "A reusable workbook that measures how many policies stay in force at the standard 13th-month and later checkpoints, following the IRDA Appendix B method used in India.",
-      more: [
-        "Colleagues paste in policy data, and the workbook works out each policy's status at each checkpoint.",
-        "Excludes deaths, maturities and free-look cancellations from both sides of the ratio, and counts revived policies as persisting.",
-        "Produces a persistency summary by product and lapse experience by duration.",
-        "Includes a step-by-step user guide, so others can run it without me."
+      text: "A reusable workbook that measures how many policies stay in force at the 13th month and later checkpoints, following the IRDA Appendix B method used in India.",
+      sections: [
+        { title: "How it works", points: [
+          "Colleagues paste six columns: policy ID, issue date, last paid date, status, payment frequency and product.",
+          "The workbook works out instalments paid, duration band and issue quarter, then checks each policy against the instalments required to count as persisting at each checkpoint.",
+          "It reports persistency by issue quarter and by product, with a product filter, and lapse experience by duration band against an indicative industry benchmark."
+        ] },
+        { title: "Challenges and how I handled them", points: [
+          "The company used many status codes. I mapped each one: in-force and revived policies count as persisting; lapsed, surrendered, forfeited, expired and paid-up lapsed count as lapses; deaths, maturities and free-look cancellations are left out of both sides.",
+          "A group of policies that has not yet had time to reach a checkpoint would drag the rate down, so each checkpoint counts only the groups old enough to reach it."
+        ] },
+        { title: "What worked and what I would improve", points: [
+          "The step-by-step guide and clearly marked calculation columns meant colleagues could run the study without me. It took three versions to get there."
+        ] }
       ]
     }
   ],
