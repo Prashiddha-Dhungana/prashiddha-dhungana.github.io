@@ -197,6 +197,65 @@ const SITE = {
     }
   ],
 
+  projects: [
+    {
+      title: "Pricing model for a with-profits endowment",
+      place: "PrabhuMahalaxmi Life Insurance, built in Excel",
+      text: "A monthly profit-testing model I built to price an endowment product with an annual reversionary bonus and a loyalty addition at maturity.",
+      more: [
+        "Projects cash flows month by month for each model point: premiums, death and maturity benefits, surrenders, expenses, commission, service fee and tax.",
+        "Assumptions cover investment yield, inflation, a risk discount rate, the industry mortality table with a rating factor, lapse rates by policy year, surrender values and commission scales.",
+        "Sets the premium to meet a target profit margin and produces premium rate tables.",
+        "Reports the NPV of profit, profit margin, breakeven month and new business strain.",
+        "I built it in three versions: the first for profit testing, the second adding reserves on a valuation basis, and the third testing how cash-flow timing changes the result."
+      ]
+    },
+    {
+      title: "Renewal premium projection for the coming year",
+      place: "PrabhuMahalaxmi Life Insurance, FY 2083/84, built in Excel",
+      text: "A policy-by-policy projection of next year's renewal premium income, month by month in the Nepali calendar, to support business planning.",
+      more: [
+        "Turns each in-force regular-premium policy's modal premium into an annual premium and places its renewal in the month it actually falls, using transaction history.",
+        "Weights each renewal by a persistency rate for its duration, from first renewal to fifth and beyond.",
+        "Adds a revival layer for premium expected back from lapsed policies, calibrated to the previous year's actual revivals.",
+        "Reconciles the starting data to the company's own premium totals.",
+        "Lists its open items and caveats, so users know where the figure could be too high or too low.",
+        "Colour-codes inputs, formulas and key assumptions so colleagues can update it."
+      ]
+    },
+    {
+      title: "Surrender projection for the coming year",
+      place: "PrabhuMahalaxmi Life Insurance, FY 2083/84, built in Excel",
+      text: "A model that projects how much the company will pay in surrenders in each month of the coming year, to support cash-flow planning.",
+      more: [
+        "Finds which in-force policies are eligible to surrender, based on years since commencement and the premiums paid for each payment mode.",
+        "Derives monthly surrender rates from three years of history and applies them to the eligible policies.",
+        "Summarises the expected outgo by Nepali month."
+      ]
+    },
+    {
+      title: "Maturity projection",
+      place: "PrabhuMahalaxmi Life Insurance, built in Excel",
+      text: "A projection of the maturity benefits falling due in each month of the fiscal year, so the company could see when large payouts were coming.",
+      more: [
+        "Works from policy-level data, split by policy status and payment mode.",
+        "Checks lapsed and surrendered policies, so only benefits that are actually due are counted.",
+        "Summarises the benefits due by Nepali month in pivot tables."
+      ]
+    },
+    {
+      title: "Persistency experience study",
+      place: "PrabhuMahalaxmi Life Insurance, built in Excel",
+      text: "A reusable workbook that measures how many policies stay in force at the standard 13th-month and later checkpoints, following the IRDA Appendix B method used in India.",
+      more: [
+        "Colleagues paste in policy data, and the workbook works out each policy's status at each checkpoint.",
+        "Excludes deaths, maturities and free-look cancellations from both sides of the ratio, and counts revived policies as persisting.",
+        "Produces a persistency summary by product and lapse experience by duration.",
+        "Includes a step-by-step user guide, so others can run it without me."
+      ]
+    }
+  ],
+
   conferences: [
     {
       date: "17 December 2026",
