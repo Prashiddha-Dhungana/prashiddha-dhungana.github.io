@@ -331,12 +331,21 @@ const SITE = {
     {
       date: "17 December 2026",
       title: "Blockchain Scotland meetup",
+      photos: [
+        { file: "photos/blockchain-tokens.jpg", caption: "The Fundamentals of Tokens at the Blockchain Scotland meetup." },
+        { file: "photos/blockchain-proof.jpg", caption: "A talk on proof layers at the same meetup." }
+      ],
       text: "An evening meetup on blockchain, outside my usual field. One talk covered the basics of tokens and another asked what a proof layer is and why it is needed."
     },
     {
       date: "27 November 2026",
       title: "IFoA GIRO Conference",
       place: "Edinburgh",
+      photos: [
+        { file: "photos/giro-wall.jpg", caption: "At the registration desk of the IFoA GIRO Conference." },
+        { file: "photos/ifoa-giro.jpg", caption: "In front of the IFoA wall at GIRO." },
+        { file: "photos/giro-badge.jpg", caption: "My badge for the More than Just Maths careers showcase." }
+      ],
       text: "I attended the IFoA's general insurance conference as part of its actuarial careers showcase for students."
     },
     {
@@ -357,12 +366,19 @@ const SITE = {
       date: "24 to 25 April 2026",
       title: "Pricing and Reserving in General Insurance",
       place: "Actuarial Society of Nepal and Actuaires du Monde, Lalitpur",
+      photos: [
+        { file: "photos/gi-seminar.jpg", caption: "Receiving my certificate at the seminar." },
+        { file: "photos/gi-certificate.jpg", caption: "My certificate of attendance." }
+      ],
       text: "A two-day professional seminar on general insurance, a step beyond my life insurance work."
     },
     {
       date: "December 2025",
       title: "IFoA India Conference: Weaving the Actuarial Tapestry",
       place: "New Delhi",
+      photos: [
+        { file: "photos/ifoa-india-2025.webp", caption: "At the IFoA India Conference 2025 in New Delhi." }
+      ],
       text: "Workshops on IFRS 17, risk-based capital, product pricing, valuation, parametric insurance and emerging risks.",
       more: [
         "It gave me a clearer view of how the actuary's role is growing beyond traditional modelling.",
@@ -379,6 +395,11 @@ const SITE = {
       date: "18 to 20 December 2024",
       title: "Inclusive Insurance and Customer-Centric Design",
       place: "Insurance Institute of Nepal and UNDP",
+      photos: [
+        { file: "photos/inclusive-insurance-certificate.webp", caption: "Receiving my certificate for Module 1 of the Inclusive Insurance Certification." },
+        { file: "photos/inclusive-insurance-group.webp", caption: "With fellow participants on the course." },
+        { file: "photos/inclusive-insurance-session.webp", caption: "During a session on the course." }
+      ],
       text: "A three-day course on designing insurance around the people who use it, and Module 1 of the Inclusive Insurance Certification.",
       more: [
         "Designing products that more people can reach and afford.",
