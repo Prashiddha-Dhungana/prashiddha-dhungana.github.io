@@ -50,9 +50,11 @@
     img.loading = "lazy";
     const b = button(img, "", () => openPhoto(photo));
     img.addEventListener("error", () => {
-      const holder = b.closest(".strip, .photos");
+      const holder = b.closest(".strip, .photos, .entry-photos");
       (b.closest("figure") || b).remove();
-      if (holder && !holder.children.length) (holder.closest("section.wide") && holder.classList.contains("strip") ? holder.closest("section.wide") : holder).remove();
+      if (!holder || holder.children.length) return;
+      if (holder.classList.contains("strip") && holder.closest("section.wide")) holder.closest("section.wide").remove();
+      else { holder.closest(".has-photos")?.classList.remove("has-photos"); holder.remove(); }
     });
     return b;
   };
@@ -91,6 +93,16 @@
     make("h2", "", item.title),
     make("p", "when", [item.place, item.date].filter(Boolean).join(", ")),
     details(item));
+
+  /* An entry with its photos in a second column. */
+  const entryWithPhotos = item => {
+    const photos = item.photos || [];
+    if (!photos.length) return entry(item);
+    return make("article", "entry has-photos",
+      make("div", "entry-main", make("h2", "", item.title),
+        make("p", "when", [item.place, item.date].filter(Boolean).join(", ")), details(item)),
+      make("div", "entry-photos", photos.map(photoButton)));
+  };
 
   const exams = () => make("div", "exams",
     make("ul", "", SITE.examsPassed.map(e => make("li", "done", e)), SITE.examsNext.map(e => make("li", "next", e))),
@@ -162,7 +174,7 @@
     ],
     conferences: () => [
       pageTop("Conferences", "Events and training I have attended, and what I took away from them."),
-      make("section", "body", latestFirst(SITE.conferences).map(entry))
+      make("section", "body", latestFirst(SITE.conferences).map(entryWithPhotos))
     ],
     leadership: () => [
       pageTop("Leadership", "Leading, mentoring and speaking up for others."),
