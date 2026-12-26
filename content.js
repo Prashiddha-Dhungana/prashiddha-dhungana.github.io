@@ -61,6 +61,8 @@ const SITE = {
   ],
 
   news: [
+    { date: "August 2025", text: "Attended a session on the [future of the actuarial profession in Nepal](conferences.html), hosted by Himalayan Reinsurance with the Actuarial Society of Nepal." },
+    { date: "October 2024", text: "Attended the [International Conference on Inclusive Insurance](conferences.html) in Kathmandu, which included a UNDP and Milliman workshop on pricing health and life insurance products." },
     { date: "December 2026", text: "Went to a [Blockchain Scotland meetup](conferences.html), with talks on the basics of tokens and on proof layers." },
     { date: "November 2026", text: "Attended the [IFoA GIRO Conference](conferences.html) in Edinburgh through the IFoA's More than Just Maths careers showcase." },
     { date: "October 2026", text: "Attended the [IFoA Scottish Conference](conferences.html) at the Royal College of Physicians in Edinburgh, with sessions on bulk annuities, AI in actuarial work and retirement outcomes." },
@@ -328,6 +330,28 @@ const SITE = {
   ],
 
   conferences: [
+    {
+      date: "17 August 2025",
+      title: "The future of the actuarial profession in Nepal",
+      place: "Himalayan Reinsurance, with the Actuarial Society of Nepal, Kathmandu",
+      text: "A session led by Preeti Chandrashekhar, President of the Institute of Actuaries of India, on how the actuary's role in Nepal's insurance and risk management sector is changing.",
+      more: [
+        "The roles of the appointed actuary, the mentor actuary and the actuarial analyst.",
+        "Mentoring and developing the next generation of actuaries.",
+        "How regulators, insurers and actuaries can work together as Nepal's insurance market grows."
+      ]
+    },
+    {
+      date: "21 to 25 October 2024",
+      title: "International Conference on Inclusive Insurance 2024",
+      place: "Munich Re Foundation, Microinsurance Network and Nepal's insurance associations and regulator, Kathmandu",
+      text: "The 20th edition of the conference, held in Nepal, on making insurance work for low-income and vulnerable people. It included a UNDP and Milliman workshop on pricing health and life insurance products with the GAIN toolkit.",
+      more: [
+        "Climate risk insurance for low-income and vulnerable groups.",
+        "Digital innovation in microinsurance, including mobile technology, data and AI.",
+        "What stops inclusive insurance from scaling: regulation, distribution and low awareness."
+      ]
+    },
     {
       date: "17 December 2026",
       title: "Blockchain Scotland meetup",
